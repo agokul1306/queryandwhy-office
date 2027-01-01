@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Query &amp; Why office</title>
+<meta name="description" content="A live office view of the Query and Why Reel agents: who is working now, what they made, and what is next.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;800&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--paper:#F6F3EB;--card:#fff;--ink:#101828;--soft:#5d6480;--line:#e6e0d1;--lime:#DDF76A;--cobalt:#345CFF;--red:#FF4D3D;--gold:#FFC24A;--green:#2f7d14}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--paper:#0e1424;--card:#172038;--ink:#f1f3f9;--soft:#a3abc6;--line:#27314d}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Manrope,Inter,sans-serif;font-weight:800;margin:0;line-height:1.08;letter-spacing:-.02em}
+h1{font-size:clamp(28px,5vw,44px)}h2{font-size:24px;margin-bottom:14px}h3{font-size:17px}
+a{color:var(--cobalt)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+button,input{font:inherit}
+button{min-height:44px;padding:0 16px;border-radius:12px;border:2px solid var(--ink);background:var(--card);color:var(--ink);font-weight:700;cursor:pointer}
+button.primary{background:var(--ink);color:var(--lime)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--cobalt);outline-offset:2px}
+input{font-size:16px;min-height:44px;padding:0 12px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);width:100%}
+.muted{color:var(--soft)}.small{font-size:13px}
+.mono{font-family:"JetBrains Mono",monospace;font-size:13px}
+
+/* top band */
+.top{background:var(--ink);color:#fff;padding:22px 0 26px}
+.top .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between}
+.top h1{color:#fff}.top h1 b{color:var(--lime)}
+.now{font-size:18px;margin-top:8px;color:#d8dcf0}
+.now strong{color:var(--lime)}
+.clock{font-family:"JetBrains Mono",monospace;font-size:14px;color:#aab3d6;text-align:right}
+.top button{border-color:#fff;background:transparent;color:#fff}
+
+/* office floor */
+.floor{padding:26px 0 8px}
+.rooms{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px}
+@media(max-width:860px){.rooms{grid-template-columns:minmax(0,1fr)}}
+.room{background:var(--card);border-radius:22px;padding:18px;box-shadow:0 18px 36px -24px #10182866;position:relative;overflow:hidden}
+.room.on{box-shadow:0 0 0 3px var(--lime),0 18px 36px -20px #10182866}
+.roomhead{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:12px;flex-wrap:wrap}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;padding:5px 10px;border-radius:99px;background:var(--paper);color:var(--ink);white-space:nowrap}
+.tag i{width:9px;height:9px;border-radius:50%;background:#b8bccb;display:inline-block}
+.tag.work{background:var(--lime);color:#101828}.tag.work i{background:var(--cobalt);animation:pulse 1s infinite}
+.tag.fail{background:#ffe1dd;color:#a3190c}.tag.fail i{background:var(--red)}
+.tag.wait i{background:var(--gold)}
+@keyframes pulse{50%{opacity:.25}}
+.desks{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.desk{border:2px solid var(--line);border-radius:18px;padding:10px 10px 12px;text-align:center;background:var(--paper)}
+.desk.on{border-color:var(--cobalt);background:linear-gradient(var(--card),var(--paper))}
+.desk svg{width:100%;max-width:130px;height:auto;display:block;margin:0 auto}
+.desk .who{font-family:Manrope,sans-serif;font-weight:800;font-size:16px;margin-top:4px}
+.desk .role{font-size:13px;color:var(--soft)}
+.desk .say{font-size:13px;margin-top:8px;line-height:1.35;min-height:2.7em}
+.desk.on .say{font-weight:600}
+.step{margin-top:10px;font-size:14px;background:var(--paper);border-radius:12px;padding:10px 12px}
+.step b{font-family:Manrope,sans-serif}
+.side{display:grid;gap:18px}
+.mini{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.meta{font-size:13px;color:var(--soft);margin-top:6px}
+.mini .desk{display:grid;grid-template-columns:96px minmax(0,1fr);gap:4px 12px;text-align:left;align-items:center}
+.mini .desk svg{grid-row:span 3;max-width:96px}.mini .desk .who{margin:0}.mini .desk .say{min-height:0;margin-top:2px}
+.mini{grid-template-columns:minmax(0,1fr)}
+.lower{display:grid;gap:18px;margin-top:18px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+
+/* sections */
+section{padding:26px 0}
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media(max-width:900px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.board{grid-template-columns:minmax(0,1fr)}}
+.col{background:var(--card);border-radius:20px;padding:14px}
+.col h3{display:flex;justify-content:space-between;margin-bottom:10px}
+.col h3 span{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--soft)}
+.item{border-radius:14px;background:var(--paper);padding:10px 12px;margin-bottom:8px;font-size:14px}
+.item .t{font-weight:700;line-height:1.3}
+.item .s{font-size:13px;color:var(--soft);margin-top:2px}
+.item.appr{box-shadow:inset 4px 0 0 var(--lime)}
+.item.post{box-shadow:inset 4px 0 0 var(--cobalt)}
+.item.auto .s b{color:var(--cobalt)}
+.lab{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.script{background:var(--card);border-radius:20px;padding:16px}
+.script .hook{font-family:Manrope,sans-serif;font-weight:800;font-size:18px;line-height:1.2;margin:6px 0 10px}
+.bars{display:grid;gap:5px;margin:8px 0}
+.bar{display:grid;grid-template-columns:60px minmax(0,1fr) 24px;align-items:center;gap:8px;font-size:13px}
+.bar div{height:8px;border-radius:5px;background:var(--line);overflow:hidden}
+.bar div i{display:block;height:100%;background:var(--cobalt);border-radius:5px}
+.notes{font-size:13px;color:var(--soft);margin:8px 0 0;padding-left:18px}
+.res{font-size:13px;font-weight:700;padding:4px 9px;border-radius:99px;display:inline-block}
+.res.ok{background:var(--lime);color:#101828}.res.no{background:#ffe1dd;color:#a3190c}
+.log{background:var(--card);border-radius:20px;padding:6px 16px}
+.row{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);align-items:center;font-size:14px}
+.row:last-child{border:0}
+@media(max-width:560px){.row{grid-template-columns:minmax(0,1fr) auto}.row .when{grid-column:1/-1;margin-bottom:-6px}}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:6px;vertical-align:1px}
+.stats{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:14px}
+.stat{background:var(--card);border-radius:18px;padding:12px 16px;min-width:140px;flex:1}
+.stat b{display:block;font-family:Manrope,sans-serif;font-size:30px;line-height:1.1}
+.stat span{font-size:13px;color:var(--soft)}
+
+/* setup */
+.setup{max-width:680px;margin:40px auto;background:var(--card);border-radius:24px;padding:26px}
+.setup ol{padding-left:20px}.setup li{margin-bottom:8px}
+.setup form{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}.setup form input{flex:1 1 260px}
+.err{color:var(--red);font-weight:600;margin-top:10px}
+.banner{background:var(--gold);color:#101828;padding:10px 0;font-size:14px;font-weight:600}
+footer{padding:26px 0 40px;font-size:13px;color:var(--soft)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.type{animation:type .5s steps(2) infinite}@keyframes type{50%{transform:translateY(-2px)}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<script>
+{
+const OWNER='agokul1306',REPO='queryandwhy-autopilot',API=`https://api.github.com/repos/${OWNER}/${REPO}`;
+const KEY='qw-office-token';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=s=>document.querySelector(s);
+let token='';try{token=localStorage.getItem(KEY)||''}catch(e){}
+let demo=location.hash==='#sample';
+
+// ---------- the team ----------
+// Each workflow is a room; people in the studio share the "Make Reels" run.
+const STUDIO=[
+ {n:'Ravi',r:'Producer',c:['#345CFF','#2a1d22','#c98255'],d:'Checks the queue and picks the next part of the learning path'},
+ {n:'Meera',r:'Researcher',c:['#7c4dff','#3a2629','#b56a44'],d:'Studies top data creators and finds hooks that work'},
+ {n:'Arjun',r:'Script writer',c:['#167375','#221820','#cf8153'],d:'Writes the script: hook, mistake, fix, quiz'},
+ {n:'Divya',r:'Fact and logic checker',c:['#e0563f','#2b1c1f','#b66642'],d:'Runs the SQL and checks every claim'},
+ {n:'Karthik',r:'Editor',c:['#101828','#1e1518','#c27b50'],d:'Scores hook, clarity, flow and payoff; cuts filler'},
+ {n:'Priya',r:'Video editor',c:['#ff8a3d','#30232a','#d08a5c'],d:'Voices, Style A animation, music and sound'},
+ {n:'Sanjay',r:'Approver',c:['#2f7d14','#251b1e','#b8744a'],d:'Approves Reels that pass review; you can still reject'}];
+const ROOMS={
+ 'make.yml':{room:'Studio',people:STUDIO},
+ 'approvals.yml':{room:'Telegram desk',people:[{n:'Tara',r:'Telegram desk',c:['#3aa0ff','#231a20','#c98255'],d:'Reads your taps and notes, starts jobs when they are due'}]},
+ 'daily.yml':{room:'Publishing',people:[{n:'Vikram',r:'Publisher',c:['#d6336c','#2a1f22','#b66642'],d:'Posts the next approved Reel to Instagram'}]},
+ 'community.yml':{room:'Community',people:[{n:'Anu',r:'Community manager',c:['#12a18c','#2c1e22','#cf8153'],d:'Answers comments and learns what confused people'}]},
+ 'weekly.yml':{room:'Strategy',people:[{n:'Rahul',r:'Analyst',c:['#5b48d9','#1f1719','#c27b50'],d:'Reads the numbers each Sunday and plans the week'}]},
+ 'llm-check.yml':{room:'IT',people:[{n:'Kiran',r:'IT check',c:['#6b7280','#2a1d22','#b8744a'],d:'Checks the AI writers are reachable before posting'}]},
+ 'token.yml':{room:'Security',people:[{n:'Nisha',r:'Keys and tokens',c:['#b45309','#2b1c1f','#d08a5c'],d:'Renews the Instagram key every Sunday'}]}};
+
+function person([shirt,hair,skin],on){
+ return `<svg viewBox="0 0 140 120" aria-hidden="true">
+ <ellipse cx="70" cy="114" rx="54" ry="5" fill="#10182818"/>
+ <path d="M34 112c0-26 16-40 36-40s36 14 36 40z" fill="${shirt}"/>
+ <circle cx="70" cy="48" r="22" fill="${skin}"/>
+ <path d="M47 46c0-16 10-25 23-25s24 9 24 25c-6-9-14-12-24-12s-17 3-23 12z" fill="${hair}"/>
+ <circle cx="62" cy="50" r="2.4" fill="#1b1416"/><circle cx="78" cy="50" r="2.4" fill="#1b1416"/>
+ <path d="M63 60q7 ${on?6:3} 14 0" stroke="#5a2a22" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+ <rect x="30" y="92" width="80" height="6" rx="3" fill="#8a94b8"/>
+ <g class="${on?'type':''}"><rect x="48" y="74" width="44" height="26" rx="4" fill="#1d2640"/>
+ <rect x="51" y="77" width="38" height="18" rx="2" fill="${on?'#DDF76A':'#3b4668'}"/>
+ ${on?'<rect x="55" y="81" width="22" height="2.5" rx="1" fill="#345CFF"/><rect x="55" y="86" width="28" height="2.5" rx="1" fill="#345CFF"/>':''}</g>
+ </svg>`}
+
+// ---------- GitHub ----------
+async function gh(path,raw){
+ const r=await fetch(path.startsWith('http')?path:API+path,{headers:{Authorization:'Bearer '+token,Accept:raw?'application/vnd.github.raw+json':'application/vnd.github+json'},cache:'no-store'});
+ if(r.status===401||r.status===403){const e=new Error('The key was refused ('+r.status+'). Make a new one with the steps below.');e.auth=true;throw e}
+ if(!r.ok)throw new Error(path+' '+r.status);
+ return raw?r.text():r.json()}
+const file=async(p,d)=>{try{return JSON.parse(await gh('/contents/'+p+'?ref=main',true))}catch(e){if(e.auth)throw e;return d}};
+
+async function load(){
+ if(demo)return sample();
+ const [runs,queue,backlog,runlog,posts,state,config,community]=await Promise.all([
+  gh('/actions/runs?per_page=60'),file('data/queue.json',[]),file('data/backlog.json',[]),file('data/runlog.json',[]),
+  file('data/posts.json',[]),file('data/state.json',{}),file('config.json',{}),file('data/community.json',null)]);
+ const live=runs.workflow_runs.filter(r=>r.status!=='completed');
+ const jobs={};await Promise.all(live.map(async r=>{try{jobs[r.id]=(await gh(`/actions/runs/${r.id}/jobs`)).jobs}catch(e){}}));
+ const crons={};await Promise.all(Object.keys(ROOMS).map(async f=>{try{const t=await gh('/contents/.github/workflows/'+f+'?ref=main',true);crons[f]=[...t.matchAll(/cron:\s*'([^']+)'/g)].map(m=>m[1])}catch(e){crons[f]=[]}}));
+ return {runs:runs.workflow_runs,jobs,queue,backlog,runlog,posts,state,config,community,crons}}
+
+// ---------- time ----------
+const IST=5.5*3600e3;
+const ago=t=>{if(!t)return '';const s=(Date.now()-new Date(t))/1e3;if(s<60)return 'just now';if(s<3600)return Math.round(s/60)+' min ago';if(s<86400)return Math.round(s/3600)+' h ago';return Math.round(s/86400)+' days ago'};
+const mins=(a,b=Date.now())=>Math.max(0,Math.round((b-new Date(a))/6e4));
+const ist=(t,opt={hour:'numeric',minute:'2-digit'})=>new Date(t).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',...opt});
+function field(f,lo,hi){const out=new Set();for(const part of f.split(',')){let [r,st]=part.split('/');st=+st||1;let a=lo,b=hi;if(r!=='*'){[a,b]=r.split('-').map(Number);if(b==null)b=st>1?hi:a}for(let x=a;x<=b;x+=st)out.add(x)}return out}
+function nextRun(crons){let best=null;for(const c of crons){const [m,h,,,dw]=c.split(' ');const M=field(m,0,59),H=field(h,0,23),W=field(dw,0,6);
+ const t=new Date();t.setUTCSeconds(0,0);for(let i=1;i<60*24*8;i++){const d=new Date(t.getTime()+i*6e4);if(M.has(d.getUTCMinutes())&&H.has(d.getUTCHours())&&W.has(d.getUTCDay())){if(!best||d<best)best=d;break}}}return best}
+const when=d=>{if(!d)return 'only when started';const today=ist(Date.now(),{day:'numeric'}),day=ist(d,{day:'numeric'});return (day===today?'today ':ist(d,{weekday:'short'})+' ')+ist(d)};
+
+// ---------- render ----------
+const STEP_SAY={'Is a new Reel needed?':'Ravi is checking whether a new Reel is needed','Make Reels and send them for approval':'Writing, checking, voicing and rendering the next Reel','Save, merged with what other jobs saved meanwhile':'Saving the work','Load the Instagram token':'Opening the Instagram account','Read and answer comments':'Reading and answering comments'};
+function roomView(file,D,big){
+ const R=ROOMS[file],runs=D.runs.filter(r=>r.path.endsWith('/'+file)),cur=runs.find(r=>r.status!=='completed'),last=runs.find(r=>r.status==='completed');
+ const failed=!cur&&last&&last.conclusion==='failure';
+ const steps=cur&&D.jobs[cur.id]?.[0]?.steps||[],st=steps.find(s=>s.status==='in_progress'),done=steps.filter(s=>s.status==='completed').length;
+ const tag=cur?`<span class="tag work"><i></i>${cur.status==='queued'?'Starting':'Working'} · ${mins(cur.run_started_at||cur.created_at)} min</span>`:failed?`<span class="tag fail"><i></i>Last shift failed</span>`:`<span class="tag"><i></i>Idle</span>`;
+ const nx=nextRun(D.crons[file]||[]);
+ const sayFor=p=>cur?(file==='make.yml'?studioSay(p,st?.name):p.d):lastSay(file,p,D,last);
+ return `<div class="room ${cur?'on':''}"><div class="roomhead"><div><h3>${esc(R.room)}</h3><div class="meta">${cur?'Started '+ist(cur.run_started_at||cur.created_at):last?'Last shift '+ago(last.updated_at)+' · '+(last.conclusion==='success'?'done':esc(last.conclusion)):'No shifts yet'} · Next ${when(nx)}</div></div>${tag}</div>
+ <div class="${big?'desks':'mini'}">${R.people.map(p=>`<div class="desk ${cur?'on':''}">${person(p.c,!!cur)}<div class="who">${esc(p.n)}</div><div class="role">${esc(p.r)}</div><div class="say">${esc(sayFor(p))}</div></div>`).join('')}</div>
+ ${cur?`<div class="step"><b>Now:</b> ${esc(STEP_SAY[st?.name]||st?.name||'Getting ready')} <span class="muted small">(step ${done+1} of ${steps.length||'?'})</span> · <a href="${esc(cur.html_url)}">watch</a></div>`:failed?`<div class="step"><b>Problem:</b> the last run did not finish. <a href="${esc(last.html_url)}">See what happened</a></div>`:''}</div>`}
+function studioSay(p,step){
+ if(step!=='Make Reels and send them for approval')return p.r==='Producer'?'Setting up the studio':'Waiting for the studio to open';
+ return {Producer:'Picked the next part; watching the line',Researcher:'Looking for a strong hook',['Script writer']:'Writing drafts of the script',['Fact and logic checker']:'Running the SQL, checking the story',Editor:'Scoring drafts, cutting filler',['Video editor']:'Voicing and animating the chosen script',Approver:'Waiting for the reviewed Reel'}[p.r]||p.d}
+function lastSay(file,p,D,last){
+ const rl=D.runlog.at(-1),q=D.queue,lastMade=[...q].filter(i=>i.made_at).sort((a,b)=>a.made_at<b.made_at?1:-1)[0];
+ switch(p.r){
+  case 'Producer':return lastMade?`Last made: ${lastMade.title} (${ago(lastMade.made_at)})`:p.d;
+  case 'Researcher':return D.state.research_date?`Last research: ${D.state.research_date}`:p.d;
+  case 'Script writer':return rl?`Last hook: “${rl.hook}”`:p.d;
+  case 'Fact and logic checker':return rl?`${rl.attempts} attempts on ${rl.id}; ${(rl.issues||[]).filter(x=>!x.startsWith('editor')).length} problems caught`:p.d;
+  case 'Editor':return rl?(rl.editor_ok?'Signed off ':'Sent back ')+rl.id:p.d;
+  case 'Video editor':return lastMade?`Rendered ${lastMade.id} ${ago(lastMade.made_at)}`:p.d;
+  case 'Approver':{const a=q.filter(i=>i.auto_approved).length;return a?`Auto-approved ${a} Reel${a>1?'s':''}`:'Nothing auto-approved yet'}
+  case 'Publisher':{const l=D.posts.at(-1);return l?`Last post: ${l.title} (${ago(l.published)})`:p.d}
+  case 'Community manager':{const c=D.community;if(!c)return 'Has not started yet';const n=Object.values(c.handled||{}).filter(v=>String(v).includes('replied')).length;return `${n} repl${n===1?'y':'ies'} so far`+(c.no_permission_told?' · needs the comments permission':'')}
+  default:return last?(last.conclusion==='success'?'All fine on the last check':'The last check failed'):p.d}}
+
+function board(D){
+ const fs=D.config.fresh_start||'',live=D.queue.filter(i=>i.status!=='retired');
+ const taken=new Set([...D.posts.filter(p=>(p.published||'')>=fs).map(p=>p.id),...live.map(i=>i.id)]);
+ const next=D.backlog.filter(b=>(b.part||b.path)&&!taken.has(b.id)).sort((a,b)=>(!a.recap)-(!b.recap)||(a.order??999)-(b.order??999)).slice(0,5);
+ const pend=live.filter(i=>['pending','redo'].includes(i.status)),appr=live.filter(i=>i.status==='approved').sort((a,b)=>a.approved_at<b.approved_at?-1:1);
+ const posted=[...D.posts].sort((a,b)=>a.published<b.published?1:-1).slice(0,5),retired=D.queue.filter(i=>i.status==='retired').length;
+ const v=p=>{const r=p.readings?.at(-1);return r?`${r.views??0} views · ${r.likes??0} likes · ${r.saved??0} saves`:'numbers soon'};
+ const label=b=>b.part?`Part ${b.part}`:b.series==='Data Stories'?`Data Story ${b.number}`:'';
+ const col=(t,items,html)=>`<div class="col"><h3>${t}<span>${items.length}</span></h3>${items.length?items.map(html).join(''):'<div class="muted small">Nothing here</div>'}</div>`;
+ return `<div class="board">
+ ${col('Next up',next,b=>`<div class="item"><div class="t">${esc(b.topic)}</div><div class="s">${esc(label(b))}${b.recap?' · recap':''}</div></div>`)}
+ ${col('Waiting for you',pend,i=>`<div class="item"><div class="t">${esc(i.title)}</div><div class="s">${i.status==='redo'?'Being remade':'Made '+ago(i.made_at)+' · tap ✅ on Telegram'}</div></div>`)}
+ ${col('Approved, in line',appr,(i,k)=>`<div class="item appr ${i.auto_approved?'auto':''}"><div class="t">${esc(i.title)}</div><div class="s">#${k+1} in line · ${i.auto_approved?'<b>auto-approved</b>':'approved by you'}</div></div>`)}
+ ${col('Posted',posted,p=>`<div class="item post"><div class="t"><a href="${esc(p.permalink)}">${esc(p.title)}</a></div><div class="s">${ago(p.published)} · ${v(p)}</div></div>`)}
+ </div>${retired?`<p class="muted small">${retired} older Reel${retired>1?'s':''} made in the old style were retired at the fresh start and will not be posted.</p>`:''}`}
+
+function lab(D){
+ const keys=['hook','clarity','flow','payoff','loop','fit'];
+ return `<div class="lab">${D.runlog.slice(-6).reverse().map(r=>`<div class="script">
+ <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span class="mono">${esc(r.id)} · ${esc(r.when)}</span><span class="res ${r.result==='written'?'ok':'no'}">${r.result==='written'?'Passed':esc(r.result)}</span></div>
+ <div class="hook">“${esc(r.hook)}”</div>
+ <div class="bars">${keys.filter(k=>r.scores?.[k]!=null).map(k=>`<div class="bar"><span>${k}</span><div><i style="width:${r.scores[k]*10}%"></i></div><b>${r.scores[k]}</b></div>`).join('')}</div>
+ <div class="small muted">${r.attempts} attempts, ${r.drafts} drafts · editor ${r.editor_ok?'signed off':'sent it back'}</div>
+ ${(r.issues||[]).filter(x=>x.startsWith('editor')).length?`<ul class="notes">${r.issues.filter(x=>x.startsWith('editor')).slice(0,3).map(x=>`<li>${esc(x.replace(/^editor:\s*/,''))}</li>`).join('')}</ul>`:''}
+ </div>`).join('')||'<p class="muted">No scripts written yet.</p>'}</div>`}
+
+function log(D){
+ const room=r=>{const f=Object.keys(ROOMS).find(f=>r.path.endsWith('/'+f));return f?ROOMS[f].room:r.name};
+ const col=r=>r.status!=='completed'?'#345CFF':r.conclusion==='success'?'#2f7d14':r.conclusion==='skipped'||r.conclusion==='cancelled'?'#b8bccb':'#FF4D3D';
+ const what=r=>r.status!=='completed'?'working now':r.conclusion==='success'?'done in '+mins(r.run_started_at,new Date(r.updated_at))+' min':r.conclusion;
+ return `<div class="log">${D.runs.slice(0,14).map(r=>`<div class="row"><span class="when mono">${ist(r.created_at,{weekday:'short',hour:'numeric',minute:'2-digit'})}</span><span><span class="dot" style="background:${col(r)}"></span><b>${esc(room(r))}</b> <span class="muted">· ${r.event==='schedule'?'on schedule':r.event==='workflow_dispatch'?'started by '+esc(r.triggering_actor?.login==='github-actions[bot]'?'Tara':'you'):esc(r.event)}</span></span><a href="${esc(r.html_url)}">${esc(what(r))}</a></div>`).join('')}</div>`}
+
+function stats(D){
+ const views=D.posts.reduce((s,p)=>s+(p.readings?.at(-1)?.views||0),0),live=D.runs.filter(r=>r.status!=='completed').length;
+ const today=ist(Date.now(),{day:'numeric',month:'numeric'}),shifts=D.runs.filter(r=>ist(r.created_at,{day:'numeric',month:'numeric'})===today).length;
+ return `<div class="stats"><div class="stat"><b>${live}</b><span>rooms working now</span></div><div class="stat"><b>${shifts}</b><span>shifts today</span></div><div class="stat"><b>${D.posts.length}</b><span>Reels posted</span></div><div class="stat"><b>${views.toLocaleString('en-IN')}</b><span>views on posted Reels</span></div></div>`}
+
+let D=null,err='';
+function render(){
+ if(!token&&!demo){$('#app').innerHTML=setup();bindSetup();return}
+ if(!D){$('#app').innerHTML=`<div class="wrap" style="padding:60px 18px"><h2>Opening the office…</h2>${err?`<p class="err">${esc(err)}</p>`:''}</div>`;return}
+ const working=Object.keys(ROOMS).filter(f=>D.runs.some(r=>r.path.endsWith('/'+f)&&r.status!=='completed')).map(f=>ROOMS[f].room);
+ $('#app').innerHTML=`${demo?'<div class="banner"><div class="wrap">Sample data, to show the layout. <a href="#" id="real">Connect your real office</a></div></div>':''}
+ <header class="top"><div class="wrap"><div><h1>Query <b>&amp;</b> Why office</h1><div class="now">${working.length?`<strong>${esc(working.join(' and '))}</strong> ${working.length>1?'are':'is'} working right now.`:'Everyone is between shifts. The next one is shown on each room.'}</div></div>
+ <div class="clock"><div id="clk">${ist(Date.now(),{weekday:'long',hour:'numeric',minute:'2-digit'})} IST</div><div>updated ${ist(Date.now(),{hour:'numeric',minute:'2-digit',second:'2-digit'})}</div><div style="margin-top:8px"><button id="refresh">Refresh</button></div></div></div></header>
+ ${err?`<div class="wrap"><p class="err">${esc(err)}</p></div>`:''}
+ <div class="floor"><div class="wrap"><div class="rooms">${roomView('make.yml',D,true)}<div class="side">${roomView('approvals.yml',D)}${roomView('daily.yml',D)}${roomView('community.yml',D)}</div></div>
+ <div class="lower">${roomView('weekly.yml',D)}${roomView('llm-check.yml',D)}${roomView('token.yml',D)}</div></div></div>
+ <section><div class="wrap"><h2>Production board</h2>${board(D)}</div></section>
+ <section><div class="wrap"><h2>Script lab: the last scripts and how the reviewers scored them</h2>${lab(D)}</div></section>
+ <section><div class="wrap"><h2>Shift log</h2>${stats(D)}${log(D)}</div></section>
+ <footer><div class="wrap">Reads your private repo with your own read-only key, kept only in this browser. It refreshes every minute. <a href="#" id="forget">Disconnect this browser</a></div></footer>`;
+ $('#refresh').onclick=tick;
+ const f=$('#forget');if(f)f.onclick=e=>{e.preventDefault();try{localStorage.removeItem(KEY)}catch(x){}token='';demo=false;location.hash='';render()};
+ const r=$('#real');if(r)r.onclick=e=>{e.preventDefault();demo=false;location.hash='';D=null;render()};
+}
+function setup(){return `<header class="top"><div class="wrap"><div><h1>Query <b>&amp;</b> Why office</h1><div class="now">See what every agent is doing, like a team in an office.</div></div></div></header>
+ <div class="wrap"><div class="setup"><h2>Connect this browser (one time)</h2>
+ <p>Your autopilot repo is private, so this page needs a read-only key. It is saved only in this browser and sent only to GitHub.</p>
+ <ol><li>Open <a href="https://github.com/settings/personal-access-tokens/new">GitHub → new fine-grained token</a>.</li>
+ <li>Name it <b>office</b>, expiry 1 year. Under <b>Repository access</b> choose <b>Only select repositories</b> → <b>${REPO}</b>.</li>
+ <li>Under <b>Permissions → Repository</b> set <b>Actions: Read-only</b> and <b>Contents: Read-only</b>. Nothing else.</li>
+ <li>Generate it, copy it, paste it here.</li></ol>
+ <form id="f"><input id="tok" type="password" autocomplete="off" placeholder="github_pat_…" aria-label="Read-only GitHub key"><button class="primary">Open the office</button></form>
+ ${err?`<p class="err">${esc(err)}</p>`:''}
+ <p class="small muted" style="margin-top:16px">Just looking? <a href="#sample" id="demo">See it with sample data</a>.</p></div></div>`}
+function bindSetup(){$('#f').onsubmit=e=>{e.preventDefault();token=$('#tok').value.trim();if(!token)return;try{localStorage.setItem(KEY,token)}catch(x){}err='';tick()};
+ $('#demo').onclick=e=>{e.preventDefault();demo=true;location.hash='sample';tick()}}
+
+async function tick(){try{D=await load();err=''}catch(e){err=e.message;if(e.auth){token='';try{localStorage.removeItem(KEY)}catch(x){}D=null}}render()}
+addEventListener('hashchange',()=>{demo=location.hash==='#sample';D=null;tick()});
+setInterval(()=>{if(token||demo)tick()},60000);
+render();if(token||demo)tick();
+
+// ---------- sample data (only for #sample) ----------
+function sample(){
+ const h=n=>new Date(Date.now()-n*3600e3).toISOString(),run=(f,name,hAgo,status,conc,ev)=>({id:Math.random(),path:'.github/workflows/'+f,name,status,conclusion:conc,created_at:h(hAgo),run_started_at:h(hAgo),updated_at:h(hAgo-.3),html_url:'#',event:ev||'schedule',triggering_actor:{login:'agokul1306'}});
+ const runs=[run('make.yml','Make Reels',.4,'in_progress',null,'workflow_dispatch'),run('approvals.yml','Telegram approvals',.2,'completed','success'),run('community.yml','Community',1.2,'completed','success'),run('daily.yml','Daily Reel',14,'completed','success'),run('llm-check.yml','Health check',15,'completed','success'),run('weekly.yml','Weekly analysis',120,'completed','success'),run('token.yml','Refresh Instagram token',121,'completed','success')];
+ return {runs,jobs:{[runs[0].id]:[{steps:[{name:'Set up job',status:'completed'},{name:'Is a new Reel needed?',status:'completed'},{name:'Install video tools',status:'completed'},{name:'Make Reels and send them for approval',status:'in_progress'},{name:'Save, merged with what other jobs saved meanwhile',status:'queued'}]}]},
+ queue:[{id:'sfz-01',title:'Did my biryani order vanish?',status:'approved',auto_approved:8.3,approved_at:h(.1),made_at:h(.1)},{id:'job-02',title:'Why not just copy the file?',status:'pending',made_at:h(.05)},{id:'old',status:'retired'},{id:'old2',status:'retired'}],
+ backlog:[{id:'sfz-03',topic:'Tables, rows and columns',part:3,order:3},{id:'ds-01',topic:'Two dashboards, two answers',series:'Data Stories',number:1,path:true,order:4},{id:'job-01',topic:'SELECT columns',part:4,order:5}],
+ runlog:[{id:'sfz-01',when:'2027-01-02 00:05',hook:'I closed the app. Did my biryani order vanish?',result:'written',editor_ok:true,attempts:4,drafts:3,scores:{hook:8,clarity:9,flow:8,payoff:8,loop:7,fit:10},issues:['editor: Cut the second definition line']}],
+ posts:[{id:'sql-05',title:'SQL 05: Fix one word',published:h(80),permalink:'#',readings:[{views:108,likes:0,saved:0}]}],state:{research_date:'2027-01-01'},config:{},community:{handled:{a:'quiz_answer · replied'}},
+ crons:{'make.yml':['53 4 * * *','23 9 * * *'],'approvals.yml':['20,50 2-16 * * *'],'daily.yml':['50 3 * * *'],'community.yml':['30 2-18/2 * * *'],'weekly.yml':['43 3 * * 0'],'llm-check.yml':['43 2 * * *'],'token.yml':['17 3 * * 0']}}}
+}
+</script>
+</body>
+</html>
