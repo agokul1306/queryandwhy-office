@@ -102,6 +102,27 @@ details.s{border-bottom:1px solid var(--line)}details.s:first-of-type{border-top
 .more{margin-top:14px;min-height:44px;padding:0 16px;border:2px solid var(--ink);border-radius:10px;background:none;font-weight:700}
 footer{padding:64px 0 48px;color:var(--soft);font-size:14px}
 .note{background:#ffd479;color:#101828;font-weight:600;font-size:15px;padding:10px 0}.note a{color:#101828}
+/* team meeting */
+.join{margin-top:14px;min-height:48px;padding:0 20px;border:0;border-radius:10px;background:#101828;color:#fff;font-weight:800;pointer-events:auto}.hero[data-sky="2"] .join,.hero[data-sky="3"] .join{background:#fff;color:#101828}
+#meet{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#131b30;color:#eef2fb;overflow:hidden}#meet::backdrop{background:#131b30}
+#meet button{min-height:44px;border:0;border-radius:10px;padding:0 15px;font-weight:700;font-size:15px;background:#2a3657;color:#fff;white-space:nowrap}#meet button:focus-visible,#meet input:focus-visible{outline:3px solid #9db0ff;outline-offset:2px}
+.call{height:100%;display:grid;grid-template:auto minmax(0,1fr) auto / minmax(0,1.75fr) minmax(330px,1fr);gap:14px 16px;padding:16px 20px}
+.call>header{grid-column:1/-1;display:flex;justify-content:space-between;gap:16px;align-items:baseline}.call h2{font-size:22px}.call>header span{color:#b9c4e0;font-variant-numeric:tabular-nums}
+.share{display:flex;flex-direction:column;min-height:0;min-width:0;background:var(--ground);color:var(--ink);border-radius:14px;overflow:hidden}.share h3{padding:16px 24px 0;font-size:19px}.share .pane{flex:1;min-height:0;overflow:auto;padding:12px 24px 24px}
+.cap{background:#0a1020;color:#fff;padding:14px 24px;min-height:86px;font-size:20px;font-weight:600;line-height:1.4}.cap b{display:block;font-size:14px;color:#b9c4e0;font-weight:700}
+.tiles{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(0,1fr);gap:10px;min-height:0}
+.tile{position:relative;border-radius:14px;overflow:hidden;display:grid;place-items:end center;background:#22304f;min-height:0;outline:3px solid transparent;outline-offset:-3px;transition:outline-color .15s}.tile svg{height:min(100%,190px);width:auto;max-width:100%;display:block}.tile svg>g>rect{display:none}
+.tile em{position:absolute;left:8px;bottom:8px;font-style:normal;font-size:13px;font-weight:700;background:#0a1020d9;color:#fff;border-radius:7px;padding:3px 9px;line-height:1.35}.tile em span{font-weight:500;color:#c5cfe8}
+.tile.talk{outline:5px solid #2f54f0;outline-offset:-5px}.tile.me{grid-column:1/-1;max-height:76px;place-items:center}.tile.me i{font-style:normal;font-size:28px;font-weight:800}
+.tile .mt{display:none}.tile.talk .mt{display:block;transform-box:fill-box;transform-origin:center;animation:talk .34s infinite alternate}.tile.talk .mo{display:none}.tile .ey{transform-box:fill-box;transform-origin:center;animation:blink 4.6s infinite}.tile:nth-child(2n) .ey{animation-delay:1.3s}.tile:nth-child(3n) .ey{animation-delay:2.4s}
+.tile.talk svg .hd{animation:nod 1.7s infinite ease-in-out}
+@keyframes talk{from{transform:scaleY(.25)}to{transform:scaleY(1.25)}}@keyframes blink{0%,96%,100%{transform:scaleY(1)}98%{transform:scaleY(.1)}}@keyframes nod{50%{transform:translateY(1.2px)}}
+.foot{grid-column:1/-1;display:grid;gap:10px;min-width:0}.qs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:3px}.qs button{flex:none;background:none!important;box-shadow:inset 0 0 0 1.5px #4b5a86;font-weight:600!important}
+.ctl{display:flex;gap:8px;flex-wrap:wrap}.ctl form{display:flex;gap:8px;flex:1 1 380px;min-width:0}.ctl input{flex:1;min-width:0;min-height:44px;border:0;border-radius:10px;padding:0 14px;background:#fff;color:#101828;font-size:16px}
+#meet .ask{background:#5b78ff;color:#0a1020}#meet .leave{background:#ff6a5c;color:#1a0705}#meet .rec{background:#ffd479;color:#101828}
+.lobby{height:100%;display:grid;place-content:center;justify-items:center;gap:18px;text-align:center;padding:24px}.lobby .tiles{grid-template-columns:repeat(6,92px);grid-auto-rows:92px}.lobby p{color:#c5cfe8;max-width:46ch}
+.jobs td:last-child{text-align:right}
+@media(max-width:900px){.call{grid-template:auto auto minmax(0,1fr) auto / minmax(0,1fr);padding:12px;gap:10px}.call .tiles{grid-row:2;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:74px;gap:6px}.tile.me{display:none}.tile em{left:0;right:0;bottom:0;border-radius:0;text-align:center;font-size:12px;padding:1px 0}.tile em span{display:none}.share{grid-row:3}.share h3{padding:12px 16px 0}.share .pane{padding:8px 16px 16px}.cap{padding:10px 16px;font-size:17px;min-height:98px}.foot{grid-row:4}.call h2{font-size:18px}.lobby .tiles{grid-template-columns:repeat(3,84px);grid-auto-rows:84px}#meet .ctl button{padding:0 12px}}
 /* connect page */
 .top{padding:56px 0 0}.top h1{font-size:44px}.top .now{font-size:18px;margin-top:10px;color:var(--soft)}
 .setup{max-width:640px;margin:36px 0 80px}.setup h2{margin-bottom:12px}.setup ol{padding-left:22px;line-height:1.6}.setup li{margin-bottom:8px}.setup p{margin-bottom:12px}
@@ -314,10 +335,106 @@ function headline(D,w){const on=Object.entries(ROOMS).filter(([f])=>D.runs.some(
  const a=on.length?`Working now: ${on.join(', ')}.`:night()?'Everyone has gone home for the night.':'Everyone is between jobs.';
  const b=next?`Next Reel: ${next.t}, ${next.k0===0?'today':next.k0===1?'tomorrow':next.d.toLocaleDateString('en-IN',{weekday:'long',timeZone:'UTC'})} at ${next.k.split('posts ')[1]}.`:'No Reel is ready yet. The Studio makes the next one.';return [a,b]}
 
+// ---------- team meeting: the managers and team leads explain the real numbers, and answer questions from them ----------
+const TABLE=['Lakshmi','Ravi','Sanjay','Rahul','Tara','Geetha'],WOMEN=['Lakshmi','Tara','Geetha'];
+const few=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a.at(-1);
+const plural=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
+const lastRuns=D=>Object.entries(ROOMS).map(([f,R])=>({R,f,r:D.runs.find(r=>r.path.endsWith('/'+f)&&r.status==='completed')})).filter(x=>x.r);
+const mean=(a,k)=>{const v=a.map(k).filter(x=>x!=null).sort((x,y)=>x-y);return v.length?v[v.length>>1]:null};
+const why=(D,role)=>D.team?.people?.find(x=>x.role===role);
+const SCREEN={
+ week:D=>['Next 7 days',`<ol class="week">${weekHtml(week(D))}</ol>`],
+ results:D=>['How the Reels are doing',results(D)],
+ found:D=>['What we learned',found(D)],
+ scripts:D=>['Latest scripts',scripts(D)],
+ skills:D=>['Skills and hiring',skills(D)+hires(D)],
+ jobs:D=>['All jobs',`<table class="act jobs"><tbody>${lastRuns(D).map(({R,r})=>`<tr><td>${esc(R.room)}</td><td>${ist(r.created_at,{weekday:'short',hour:'numeric',minute:'2-digit'})}</td><td class="${r.conclusion==='success'?'':'bad'}">${r.conclusion==='success'?'Worked':'Failed'}</td></tr>`).join('')}</tbody></table>`],
+ teams:D=>['The teams',`<table class="res hr"><thead><tr><th>Team</th><th>Lead</th><th class="n">Score</th></tr></thead><tbody>${(D.team?.teams||D.org.teams).map(t=>`<tr><td><b>${esc(t.name)}</b></td><td>${esc(t.lead)}</td><td class="n">${t.score??'–'}</td></tr>`).join('')}</tbody></table><p class="soft" style="margin-top:14px">Score out of 100, from HR. A dash means it is too early.</p>`]};
+const SAY={
+ open(D){const w=week(D),t=w[0],n=w.filter(x=>x.c==='ready'),h=hourIST(),bad=lastRuns(D).filter(x=>x.r.conclusion==='failure'),on=D.runs.filter(r=>r.status!=='completed').map(r=>Object.entries(ROOMS).find(([f])=>r.path.endsWith('/'+f))?.[1].room).filter(Boolean);
+  return [`Good ${h<12?'morning':h<17?'afternoon':'evening'}, ${D.org.owner.n}. Thanks for joining.`,t.c==='posted'?`Today we posted "${t.t}".`:t.c==='ready'?`Today's Reel is "${t.t}". It goes out at ${t.k.split('posts ')[1]}.`:'Nothing is posted today so far.',
+   n.length?`${plural(n.length,'Reel')} ${n.length===1?'is':'are'} ready to go.`:'No Reel is ready yet, so that is our first job.',bad.length?`${few(bad.map(x=>x.R.room))} failed on the last run. Tara will explain.`:'Every job worked on its last run.',on.length?`Right now ${few([...new Set(on)])} ${new Set(on).size===1?'is':'are'} working.`:'']},
+ content(D){const r=D.queue.filter(i=>i.status==='approved').sort((a,b)=>(a.order||0)-(b.order||0)),n=nextUp(D),c=(D.team?.hired||[]).find(h=>h.status==='trial');
+  return [r.length?`Our next ${r.length===1?'Reel is':'Reels are'} ${few(r.slice(0,3).map(i=>`"${i.title}"`))}.`:'We have no finished Reel in hand.',n[0]?`After that we make ${name(n[0])}, ${n[0].topic}${n[1]?`, and then ${name(n[1])}, ${n[1].topic}`:''}.`:'The list of topics is empty. Rahul plans new ones on Sunday.','Every part follows the course order, so a beginner can start at any point and go on.',
+   c?(c.scripts?`${c.n}, our new ${c.r.toLowerCase()}, has worked on ${plural(c.scripts,'script')}. ${c.kept||0} of them got better.`:`${c.n} joined us on trial as ${c.r.toLowerCase()}. He or she starts with the next new script.`.replace('He or she',{Rohan:'He',Varun:'He',Ajay:'He'}[c.n]||'She')):'']},
+ quality(D){const v=why(D,'Video editor'),s=why(D,'Script writer'),today=D.queue.filter(i=>i.approved_at&&dayKey(i.approved_at)===dayKey(Date.now())&&i.status!=='retired'),back=D.queue.filter(i=>i.status==='redo');
+  return [today.length?`Today I approved ${few(today.map(i=>`"${i.title}"`))}.`:'I approved nothing today.',back.length?`${plural(back.length,'Reel')} went back to be fixed.`:'Nothing is waiting, and nothing had to be fixed again.',v?.score!=null?`Neel looked at the finished videos. ${v.why}.`:'',s?.score!=null?`For the scripts, ${s.why}.`:'For the new script writing I have no score yet. We need at least three new scripts to judge it.']},
+ growth(D){const p=D.posts.filter(views),best=[...p].sort((a,b)=>views(b)-views(a))[0],t=(D.tests||[]).find(t=>t.test==='posting time'),s=mean(p,x=>x.readings.at(-1).skip),c=p.reduce((n,x)=>n+(x.readings.at(-1).comments||0),0);
+  if(!best)return ['We have no numbers yet. They come one day after the first post.'];
+  return [`All our Reels together have ${fmt(p.reduce((n,x)=>n+views(x),0))} views.`,`The best one is "${best.title}" with ${fmt(views(best))}.`,t&&t.times>=1.5?`Reels posted ${t.best==='evening'?'in the evening':t.best.replace('PM','pm')} get about ${Math.round(t.times)} times more views.${t.sure?'':' But that is from a few Reels, so I am not certain yet.'}`:'',
+   s!=null?`Our biggest problem is the opening. ${Math.round(s)} of 100 people swipe away in the first 3 seconds.`:'',c?`We have ${plural(c,'comment')} so far.`:'We still have no comments. So every caption now ends with an easy question.']},
+ operations(D){const l=lastRuns(D),bad=l.filter(x=>x.r.conclusion==='failure'),nx=Object.entries(ROOMS).map(([f,R])=>({R,d:nextRun(D.crons[f]||[])})).filter(x=>x.d).sort((a,b)=>a.d-b.d)[0],last=D.posts.at(-1);
+  return [bad.length?`${plural(bad.length,'job')} failed on the last run: ${few(bad.map(x=>x.R.room))}.`:`All ${l.length} jobs worked on their last run.`,bad.length?'The red line on my screen shows when. Lakshmi starts it again, or tells you on Telegram.':'',last?`Vikram posted "${last.title}" ${ago(last.published)}.`:'',D.state.paused?'Posting is paused right now. Send resume on Telegram to start it again.':'',nx?`The next job is ${nx.R.room}, ${when(nx.d)}.`:'']},
+ hr(D){const t=D.team;if(!t)return ['My first review has not run yet.'];const s=t.people.filter(p=>p.score!=null),low=s.filter(p=>p.score<70),h=(t.hired||[]).find(h=>h.status==='trial'),g=t.skills.filter(x=>x.ok===false);
+  return [`I can score ${s.length} of our ${t.people.length} agents. The others are too new to judge.`,low.length?`${few(low.map(p=>p.role))} ${low.length===1?'needs':'need'} attention. ${low[0].why}.`:'Everybody I can score is doing the job well.',g.length?`The skill${g.length===1?' we miss is':'s we miss are'} ${few(g.map(x=>x.name.toLowerCase()))}.`:'We reach every goal that I can measure.',h?`${h.n} is on trial for that. ${h.judged?`So far ${h.judged} of his or her Reels have results.`.replace('his or her','those'):'The result comes after 3 to 5 Reels.'}`:'',t.next?.[0]?`After that I look for a ${t.next[0].split(': ')[0].toLowerCase()}.`:'']},
+ close(D){return [...need(D),'That is all from us. Do you have a question? Tap one below, or type it.']}};
+function need(D){const out=[];if(D.community?.no_permission_told)out.push('We need one thing from you. Anu cannot read comments until the Instagram key has the comments permission.');if(D.state.paused)out.push('Posting is paused. Only you can start it again, with resume on Telegram.');return out.length?out:['We need nothing from you today.']}
+// questions: button text, words that match, who answers, what they show
+const ASK=[
+ ['Why do people swipe away?',/swip|skip|leave|watch|3 sec|three sec|opening|hook|retention/i,'Rahul','found',D=>{const p=D.posts.filter(views),a=[...p].filter(x=>x.readings.at(-1).skip!=null).sort((x,y)=>x.readings.at(-1).skip-y.readings.at(-1).skip);if(!a.length)return ['We have no watch numbers yet.'];const b=a[0],z=a.at(-1);return [`Our best opening is "${b.title}". ${Math.round(b.readings.at(-1).skip)} of 100 people swiped away.`,`The weakest is "${z.title}", with ${Math.round(z.readings.at(-1).skip)} of 100.`,'So every new script opens with a real work problem, not a lesson title. We will see in the numbers if that helps.']}],
+ ['Which Reel is the best?',/best reel|top|most view|best post|popular/i,'Rahul','results',D=>{const p=[...D.posts.filter(views)].sort((a,b)=>views(b)-views(a));return p.length?[`"${p[0].title}", with ${fmt(views(p[0]))} views and ${plural(p[0].readings.at(-1).saved||0,'save')}.`,p[1]?`Second is "${p[1].title}" with ${fmt(views(p[1]))}.`:'']:['No Reel has numbers yet.']}],
+ ['When should we post?',/time|when.*post|morning|evening/i,'Rahul','results',D=>{const t=(D.tests||[]).find(t=>t.test==='posting time');return t?[`${t.best==='evening'?'Evening':'Before 1 pm'} works better so far: ${fmt(t.median[0])} views against ${fmt(t.median[1])}.`,t.sure?'We have enough Reels to trust that.':`That is from ${t.n[0]} and ${t.n[1]} Reels, so I want more before I call it certain.`,`We post at ${new Date('2000-01-01T'+(D.config.post_time_ist||'09:30')+':00Z').toLocaleString('en-IN',{timeZone:'UTC',hour:'numeric',minute:'2-digit'})}.`]:['We need more Reels before I can compare times.']}],
+ ['What posts this week?',/week|next|plan|schedule|tomorrow|upcoming|ready/i,'Ravi','week',D=>week(D).filter(x=>x.c!=='plan'||/SQL|Story/.test(x.k)).slice(0,5).map(x=>`${x.k0===0?'Today':x.k0===1?'Tomorrow':x.d.toLocaleDateString('en-IN',{weekday:'long',timeZone:'UTC'})}: ${x.t}${x.c==='plan'?', still to be made':''}.`)],
+ ['Why was a script sent back?',/script|sent back|reject|quality|approve/i,'Sanjay','scripts',D=>{const r=[...D.runlog].reverse().find(r=>r.result!=='written');if(!r)return ['No script was sent back lately.'];const i=(r.issues||[]).filter(x=>x.startsWith('editor')).map(x=>x.replace(/^editor:\s*/,'')).filter(x=>x.length>14);const s=Object.entries(r.scores||{}).filter(([,v])=>typeof v==='number').sort((a,b)=>a[1]-b[1])[0];
+  return [`The last one was ${runName(D,r)}${r.hook?`, with the opening "${r.hook}"`:''}.`,s?`Its weakest score was ${ {hook:'the opening',clarity:'clarity',flow:'the flow',payoff:'the payoff',loop:'the ending',fit:'the topic'}[s[0]]||s[0]}, ${s[1]} out of 10. We need at least 7.`:'It did not pass the first checks.',i[0]?`Karthik asked for this: ${i[0]}.`.replace(/\.\.$/,'.'):'']}],
+ ['Did anything fail?',/fail|error|broke|problem|issue|wrong|job/i,'Tara','jobs',D=>SAY.operations(D).slice(0,2)],
+ ['Which agent needs help?',/weak|score|perform|agent|help|worst/i,'Geetha','teams',D=>{const s=(D.team?.people||[]).filter(p=>p.score!=null).sort((a,b)=>a.score-b.score);return s.length?(s[0].score<70?s.filter(p=>p.score<70).slice(0,3).map(p=>`${p.role}: ${p.score} out of 100. ${p.why}.`):['Nobody is below 70 out of 100 right now.',`The lowest is ${s[0].role} with ${s[0].score}. ${s[0].why}.`]):['I have no scores yet.']}],
+ ['Who do we hire next?',/hire|hiring|skill|recruit|rohan|trial/i,'Geetha','skills',D=>{const t=D.team||{},h=(t.hired||[]).find(h=>h.status==='trial');return [h?`First ${h.n} has to finish the trial as ${h.r.toLowerCase()}. I hire one person at a time, so we know who made the difference.`:'Nobody is on trial now.',t.next?.[0]?`Next is a ${t.next[0].replace(': ',', because we have ').replace(', the goal',' and the goal')}.`:'There is no open position.']}],
+ ['Why no comments?',/comment|reply|replies|engage|follower/i,'Rahul','found',D=>{const c=D.posts.reduce((n,p)=>n+(p.readings?.at(-1)?.comments||0),0);return [c?`We have ${plural(c,'comment')} so far.`:'Nobody has commented yet.',(p=>`${p.filter(x=>views(x)<300).length} of our ${plural(p.length,'Reel')} got under 300 views, so few people could answer.`)(D.posts.filter(views)),'Now each Reel asks a question that needs one letter or one word.']}],
+ ['What do you need from me?',/need|from me|help you|should i do|my job/i,'Lakshmi','teams',need]];
+function answer(D,q){const p=Object.values(ROOMS).flatMap(R=>R.people).find(p=>new RegExp('\\b'+p.n+'\\b','i').test(q));
+ if(p&&p.n!=='Rohan'){const d=def(p),s=peopleStates(D)[p.n],lead=TABLE.includes(p.n)?p.n:d?.to||'Lakshmi',x=why(D,p.r);return {n:lead,screen:'teams',lines:[lead===p.n?`I am the ${p.r}. My job: ${(d?.does||p.d).toLowerCase().replace(/gokul/g,'Gokul').replace(/\bsql\b/g,'SQL')}.`:`${p.n} is our ${p.r==='IT check'?p.r:p.r.toLowerCase()}. The job: ${(d?.does||p.d).replace(/^./,c=>c.toLowerCase())}.`,s?.last?`${s.last.replace(/[.”]*$/,m=>m.includes('”')?'”':'')}.`:'',x?(x.score!=null?`The HR score is ${x.score}. ${x.why}.`:`There is no HR score yet. ${x.why}.`):'']}}
+ const a=ASK.find(a=>a[0]===q)||ASK.map(a=>[a,(q.match(new RegExp(a[1].source,'gi'))||[]).length]).filter(x=>x[1]).sort((x,y)=>y[1]-x[1])[0]?.[0];
+ if(a)return {n:a[2],screen:a[3],lines:a[4](D)};
+ return {n:'Lakshmi',screen:'teams',lines:['I cannot answer that from our numbers.','Ask about a Reel, the plan, a failed job, a score, hiring, or any person by name.','If you want us to change something, send it to Tara on Telegram, starting with slash rule.']}}
+
+let M=null,voices=[];
+const synth=window.speechSynthesis;
+const loadVoices=()=>{voices=synth?.getVoices()||[]};loadVoices();synth?.addEventListener?.('voiceschanged',loadVoices);
+function voiceOf(n){ // Indian English first, natural voices first, a different voice for each person where the browser has enough
+ const W=/neerja|heera|aashi|ananya|kavya|veena|isha|female|zira|aria|jenny|sonia|libby|samantha|hazel|susan/i,w=WOMEN.includes(n),sex=v=>W.test(v.name)?1:/prabhat|ravi|aarav|kunal|rehaan|rishi|\bmale|david|mark|guy|ryan|george|daniel|brian|andrew/i.test(v.name)?0:-1;
+ const good=v=>(/en.IN/i.test(v.lang)?4:/en.GB/i.test(v.lang)?1:0)+(/natural|online|premium|enhanced/i.test(v.name)?3:0),en=voices.filter(v=>/^en/i.test(v.lang)).sort((a,b)=>good(b)-good(a));
+ let l=en.filter(v=>sex(v)===(w?1:0));const top=l[0]&&good(l[0]);l=l.filter(v=>good(v)>=Math.min(top,4));const i=(w?WOMEN:TABLE.filter(x=>!WOMEN.includes(x))).indexOf(n);
+ return {v:l[i%(l.length||1)]||en[0]||null,pitch:(l.length>i?1:[1,.86,1.14][i])*(l.length?1:w?1.2:.85)}}
+function speak(n,text,id){const words=text.split(' ').length,wait=Math.max(1700,words*370);return new Promise(ok=>{let t,done=()=>{clearTimeout(t);if(M)M.stop=null;ok()};M.stop=done;
+ if(!M.voice||!synth||!voices.length){t=setTimeout(done,wait);return}
+ const u=new SpeechSynthesisUtterance(text.replace(/"/g,'').replace(/\bSQL\b/g,'S Q L').replace(/ h ago/g,' hours ago').replace(/ min ago/g,' minutes ago')),s=voiceOf(n);if(s.v){u.voice=s.v;u.lang=s.v.lang}u.pitch=s.pitch;u.rate=1;u.onend=()=>{if(M?.id===id)done()};u.onerror=()=>{clearTimeout(t);t=setTimeout(done,wait)};M.u=u;synth.speak(u);t=setTimeout(()=>{synth.cancel();done()},words*900+6000)})}
+const hush=()=>{M.id++;synth?.cancel();M.stop?.()};
+const tileFace=p=>face(p).replaceAll('"c'+p.n+'"','"m'+p.n+'"').replace('url(#c'+p.n,'url(#m'+p.n).replace('<path d="M28 39','<ellipse class="mt" cx="32" cy="39.6" rx="3.6" ry="2.3" fill="#5a1f1f"/><path class="mo" d="M28 39').replaceAll('<circle cx="27" cy="29.500" r="1.700"','<circle class="ey" cx="27" cy="29.500" r="1.700"').replaceAll('<circle cx="37" cy="29.500" r="1.700"','<circle class="ey" cx="37" cy="29.500" r="1.700"');
+const tile=n=>{const p=P(n);return `<div class="tile" data-n="${n}" style="background:color-mix(in srgb,${p.c[0]} 30%,#eef2fa)">${tileFace(p)}<em>${n} <span>${esc(p.r)}</span></em></div>`};
+const mq=s=>document.querySelector('#meet '+s);
+function meeting(go){if(!D?.org)return;let d=document.getElementById('meet');if(!d){d=document.createElement('dialog');d.id='meet';d.setAttribute('aria-label','Team meeting');document.body.append(d);d.addEventListener('cancel',e=>{e.preventDefault();leave()});d.addEventListener('click',press);d.addEventListener('submit',e=>{e.preventDefault();const i=mq('input');if(i.value.trim()){ask(i.value.trim());i.value=''}})}
+ if(!d.open)d.showModal();if(go)return start();
+ d.innerHTML=`<div class="lobby"><h2>Team meeting</h2><div class="tiles">${TABLE.map(tile).join('')}</div><p>Your two managers and four team leads are ready. They explain today's numbers aloud, and you can ask questions at any time.</p><div class="ctl"><button class="ask" data-do="start">Join now</button><button data-do="leave">Not now</button></div></div>`}
+function start(){const o=D.org,lead=id=>o.teams.find(t=>t.id===id).lead;
+ M={id:0,i:0,j:0,voice:true,on:false,notes:[],t0:Date.now(),seg:[['Lakshmi','open','week'],[lead('content'),'content','week'],[lead('quality'),'quality','scripts'],[lead('growth'),'growth','results'],[lead('operations'),'operations','jobs'],['Geetha','hr','skills'],['Lakshmi','close','teams']].map(([n,k,screen])=>({n,screen,lines:SAY[k](D).filter(Boolean)}))};
+ const rec=window.SpeechRecognition||window.webkitSpeechRecognition;
+ document.getElementById('meet').innerHTML=`<div class="call"><header><h2>Team meeting</h2><span id="mclk"></span></header><div class="share"><h3 id="mh"></h3><div class="pane" id="mp"></div><div class="cap" aria-live="polite" id="mc"></div></div>
+ <div class="tiles">${TABLE.map(tile).join('')}<div class="tile me" data-n="me"><i>${esc(o.owner.n[0])}</i><em>${esc(o.owner.n)} <span>You</span></em></div></div>
+ <div class="foot"><div class="qs">${ASK.map(a=>`<button data-q="${esc(a[0])}">${esc(a[0])}</button>`).join('')}</div><div class="ctl"><form><input aria-label="Your question" placeholder="Ask the team, for example: what is Arjun doing?" autocomplete="off"><button class="ask">Ask</button>${rec?'<button type="button" data-do="mic" id="mic">Speak</button>':''}</form><button data-do="pause" id="mpause">Pause</button><button data-do="next">Next speaker</button><button data-do="voice" id="mvoice">Voice off</button><button data-do="copy" id="mcopy">Copy notes</button><button class="leave" data-do="leave">Leave</button></div></div></div>`;
+ clearInterval(M.clk);M.clk=setInterval(()=>{const e=document.getElementById('mclk');if(!M||!e)return;const s=Math.floor((Date.now()-M.t0)/1000);e.textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`},1000);run()}
+function show(n,screen,text){document.querySelectorAll('#meet .tile').forEach(e=>e.classList.toggle('talk',e.dataset.n===n&&!!text));
+ if(screen&&M.screen!==screen){M.screen=screen;const [t,h]=SCREEN[screen](D);mq('#mh').textContent=`${n} is sharing: ${t}`;mq('#mp').innerHTML=h;mq('#mp').scrollTop=0}else if(screen)mq('#mh').textContent=`${n} is sharing: ${SCREEN[screen](D)[0]}`;
+ if(text!=null)mq('#mc').innerHTML=text?`<b>${esc(n==='me'?D.org.owner.n:n)}</b>${esc(text)}`:`<b>Your turn</b>Ask a question, or leave the meeting.`}
+function note(n,text){const l=M.notes.at(-1);l?.n===n?l.t.push(text):M.notes.push({n,t:[text]})}
+async function run(){const id=++M.id;M.on=true;mq('#mpause').textContent='Pause';
+ while(M&&M.id===id&&M.i<M.seg.length){const s=M.seg[M.i];while(M.j<s.lines.length){const t=s.lines[M.j];show(s.n,s.screen,t);if(!s.said||s.said<=M.j){note(s.n,t);s.said=M.j+1}await speak(s.n,t,id);if(!M||M.id!==id)return;M.j++}M.i++;M.j=0}
+ if(M&&M.id===id){M.on=false;show('',null,'');mq('#mpause').textContent='Start again'}}
+function ask(q){hush();note('me',q);show('me',null,q);const a=answer(D,q);a.lines=a.lines.filter(Boolean);const s=M.seg[M.i],rest=s&&!s.ans?[{...s,lines:s.lines.slice(M.j),said:Math.max(0,(s.said||0)-M.j-1)}]:[];a.ans=true;M.seg=[a,...rest,...M.seg.slice(M.i+1)];M.i=M.j=0;const id=M.id;setTimeout(()=>{if(M?.id===id)run()},1100)}
+function leave(){if(M){hush();clearInterval(M.clk);M.rec?.abort();M=null}document.getElementById('meet')?.close();if(location.hash==='#meeting')history.replaceState(null,'',location.pathname)}
+function mic(){const R=window.SpeechRecognition||window.webkitSpeechRecognition,b=mq('#mic');if(M.rec){M.rec.stop();return}hush();mq('#mpause').textContent='Resume';M.on=false;const r=M.rec=new R();r.lang='en-IN';r.interimResults=true;b.textContent='Listening…';b.classList.add('rec');let q='';
+ r.onresult=e=>{q=[...e.results].map(x=>x[0].transcript).join(' ');show('me',null,q)};r.onerror=e=>{q='';mq('#mc').innerHTML=`<b>Microphone</b>${e.error==='not-allowed'?'The browser blocked the microphone. Allow it, or type your question.':'I did not hear a question. Try again, or type it.'}`};r.onend=()=>{if(!M)return;M.rec=null;b.textContent='Speak';b.classList.remove('rec');if(q.trim())ask(q.trim())};r.start()}
+function press(e){const b=e.target.closest('button');if(!b)return;if(b.dataset.q)return ask(b.dataset.q);const k=b.dataset.do;
+ if(k==='start')start();else if(k==='leave')leave();else if(k==='mic')mic();
+ else if(k==='pause'){if(M.on){hush();M.on=false;b.textContent='Resume';document.querySelectorAll('#meet .talk').forEach(x=>x.classList.remove('talk'))}else if(M.i>=M.seg.length){const c=M.clk;start();clearInterval(c)}else run()}
+ else if(k==='next'){hush();if(M.i<M.seg.length){M.i++;M.j=0}run()}
+ else if(k==='voice'){M.voice=!M.voice;b.textContent=M.voice?'Voice off':'Voice on';if(M.on){hush();run()}}
+ else if(k==='copy'){const t='Team meeting, '+ist(Date.now(),{day:'numeric',month:'long',hour:'numeric',minute:'2-digit'})+'\n\n'+M.notes.map(x=>`${x.n==='me'?D.org.owner.n:x.n}: ${x.t.join(' ')}`).join('\n\n');navigator.clipboard.writeText(t).then(()=>b.textContent='Copied',()=>b.textContent='Could not copy');setTimeout(()=>{if(b.isConnected)b.textContent='Copy notes'},2000)}}
+
 // ---------- page ----------
 const set=(id,html)=>{const e=document.getElementById(id);if(e&&e._h!==html){e._h=html;e.innerHTML=html}};
 function shell(){$('#app').innerHTML=`${demo?'<div class="note"><div class="wrap">Sample data, to show the page. <a href="#" id="real">Connect your real office</a></div></div>':''}
- <div class="hero" id="hero"><div id="scene"></div><div class="title"><h1>Query & Why office</h1><p id="h1"></p><p id="h2"></p></div><div class="sky-right" id="clk"></div>
+ <div class="hero" id="hero"><div id="scene"></div><div class="title"><h1>Query & Why office</h1><p id="h1"></p><p id="h2"></p><button class="join" id="join" hidden>Join the team meeting</button></div><div class="sky-right" id="clk"></div>
  <div id="card"></div><div class="bar"><div class="go" id="go"></div><div class="cam"><button data-z="1.3" aria-label="Zoom in">+</button><button data-z=".77" aria-label="Zoom out">−</button><button data-t="-1" aria-label="Turn left">↺</button><button data-t="1" aria-label="Turn right">↻</button></div></div></div>
  <main class="wrap"><div id="err"></div>
  <section><h2>Next 7 days</h2><ol class="week" id="week"></ol></section>
@@ -333,7 +450,7 @@ function shell(){$('#app').innerHTML=`${demo?'<div class="note"><div class="wrap
   if(b.dataset.who){const a=office?.people.find(a=>a.p.n===b.dataset.who);if(a){scrollTo({top:$('#hero').offsetTop,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});office.pick(a)}}
   else if(b.dataset.room!=null){office?.room(b.dataset.room);here=b.dataset.room;closeCard();chips()}
   else if(b.dataset.z)office?.zoom(+b.dataset.z);else if(b.dataset.t)office?.turn(+b.dataset.t);
-  else if(b.id==='x'){closeCard()}else if(b.id==='more'){allLog=!allLog;render()}
+  else if(b.id==='x'){closeCard()}else if(b.id==='join'){meeting(true)}else if(b.id==='more'){allLog=!allLog;render()}
   else if(b.id==='real'){e.preventDefault();demo=false;D=null;history.replaceState(null,'',location.pathname);built=false;tick()}
   else if(b.id==='forget'){e.preventDefault();try{localStorage.removeItem(KEY)}catch(x){}token='';D=null;built=false;render()}};
  $('#roles').addEventListener('toggle',e=>{const d=e.target.dataset.role;e.target.open?seen.add(d):seen.delete(d)},true);
@@ -354,6 +471,7 @@ function render(){
  if(!D){set('h1',err?'Not connected yet. The reason is just below the office.':'Opening the office…');return}
  const w=week(D),S=peopleStates(D),[a,b]=headline(D,w);
  set('h1',esc(a));set('h2',esc(b));set('week',weekHtml(w));set('res',results(D));set('found',found(D));set('team',team(D,S));set('flow',flow(D));set('roles',roles(D));set('skills',skills(D));set('hires',hires(D));set('scripts',scripts(D));set('act',activity(D));chips();
+ $('#join').hidden=!D.org;if(location.hash==='#meeting'&&!document.getElementById('meet')?.open)meeting();
  if(office){office.update(S);const tot=D.posts.reduce((s,p)=>s+views(p),0),next=nextUp(D)[0];office.board({title:next?'Next to make: '+name(next):'Production',rows:[['Reels posted',D.posts.length],['Ready to post',D.queue.filter(i=>i.status==='approved').length],['Views',fmt(tot)],['Agents',Object.values(ROOMS).reduce((n,R)=>n+R.people.length,0)]]});card()}}
 function setup(){return `<header class="top"><div class="wrap"><div><h1>Query <b>&amp;</b> Why office</h1><div class="now">See what every agent is doing, like a team in an office.</div></div></div></header>
  <div class="wrap"><div class="setup"><h2>Connect this browser (one time)</h2>
