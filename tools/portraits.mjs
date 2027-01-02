@@ -1,0 +1,8 @@
+// Takes a portrait of everybody in people/ with the page's own 3D camera: people/<name>.webp
+import { chromium } from 'playwright'; import fs from 'node:fs'; import http from 'node:http'; import path from 'node:path';
+const T = { '.js': 'text/javascript', '.html': 'text/html' }, srv = http.createServer((q, r) => { const f = path.join(process.cwd(), decodeURIComponent(q.url.split('?')[0])); if (!fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.statusCode = 404; return r.end() } r.setHeader('content-type', T[path.extname(f)] || 'application/octet-stream'); r.end(fs.readFileSync(f)) }).listen(8140);
+const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), p = await b.newPage(); p.on('pageerror', e => console.log('ERR', e.message));
+const names = fs.readdirSync('people').filter(f => /^[A-Z].*glb$/.test(f)).map(f => f.slice(0, -4)); await p.goto('http://localhost:8140/tools/portrait.html?n=' + names.join()); await p.waitForFunction("document.title==='ok'", null, { timeout: 240000 });
+for (const [n, d] of Object.entries(await p.evaluate(() => window.out))) fs.writeFileSync(`people/${n}.webp`, Buffer.from(d.split(',')[1], 'base64')); console.log(names.length, 'portraits');
+await p.setViewportSize({ width: 1280, height: 720 }); await p.goto('http://localhost:8140/tools/room.html'); await p.waitForFunction("document.title==='ok'", null, { timeout: 60000 }); await p.waitForTimeout(3000); const shot = await p.screenshot(); // the meeting's background: our own office, out of focus
+const { default: sharp } = await import('sharp'); await sharp(shot).blur(7).modulate({ brightness: .8 }).webp({ quality: 70 }).toFile('people/room.webp'); await b.close(); srv.close();
