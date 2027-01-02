@@ -1,4 +1,4 @@
-name: Build the people
+name: Build the office
 
 on:
   workflow_dispatch:
@@ -15,22 +15,84 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - name: Install the converters
+        with: { node-version: 22 }
+      - name: Convert the 3D people and their movements
         run: |
           npm init -y > /dev/null
-          npm i --no-save fbx2gltf@0.9.7-p1 @gltf-transform/core@4 @gltf-transform/functions@4 @gltf-transform/extensions@4 meshoptimizer sharp three@0.180.0 playwright
-          npx playwright install --with-deps chromium
-      - name: Convert the 3D people and their movements
-        run: node tools/people.mjs
-      - name: Take the portraits
-        run: node tools/portraits.mjs
-      - name: Save
+          npm i --no-save fbx2gltf@0.9.7-p1 @gltf-transform/core@4 @gltf-transform/functions@4 @gltf-transform/extensions@4 meshoptimizer sharp
+          node tools/people.mjs
+          node tools/plain.mjs plain
+      - uses: actions/upload-artifact@v4
+        with: { name: people, path: people }
+      - uses: actions/upload-artifact@v4
+        with: { name: plain, path: plain }
+
+  light:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      matrix: { time: [day, night] }
+    defaults: { run: { working-directory: tools/blender } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13' }
+      - name: Install Blender
         run: |
+          sudo apt-get update -q && sudo apt-get install -yq libxi6 libxrender1 libxkbcommon0 libsm6 libgl1 libegl1 libxxf86vm1 libxfixes3
+          pip install -q bpy==5.3.1 pyoidn==2.5.1.0 pillow
+      - name: Build the office and work out its light
+        run: |
+          mkdir -p out && python tex.py && python bake.py ${{ matrix.time }} 1
+          rm -f out/mats.json
+      - uses: actions/upload-artifact@v4
+        with: { name: 'light-${{ matrix.time }}', path: tools/blender/out }
+
+  photos:
+    needs: people
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      matrix: { part: [0, 1, 2, 3] }
+    defaults: { run: { working-directory: tools/blender } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13' }
+      - uses: actions/download-artifact@v4
+        with: { name: plain, path: tools/blender/out/plain }
+      - name: Install Blender
+        run: |
+          sudo apt-get update -q && sudo apt-get install -yq libxi6 libxrender1 libxkbcommon0 libsm6 libgl1 libegl1 libxxf86vm1 libxfixes3
+          pip install -q bpy==5.3.1 pillow
+      - name: Photograph the people in the office
+        run: |
+          python tex.py && python photos.py all 96 ${{ matrix.part }}/4
+          if [ "${{ matrix.part }}" = 3 ]; then python backs.py 64; fi
+          rm -rf out/plain out/*.png
+      - uses: actions/upload-artifact@v4
+        with: { name: 'photos-${{ matrix.part }}', path: tools/blender/out }
+
+  save:
+    needs: [people, light, photos]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/download-artifact@v4
+        with: { name: people, path: people }
+      - uses: actions/download-artifact@v4
+        with: { pattern: '{light,photos}-*', path: out, merge-multiple: true }
+      - name: Shrink and save
+        run: |
+          npm init -y > /dev/null
+          npm i --no-save @gltf-transform/core@4 @gltf-transform/functions@4 @gltf-transform/extensions@4 meshoptimizer sharp
+          node tools/room.mjs out room && node tools/pictures.mjs out
           git config user.name queryandwhy-bot
           git config user.email bot@users.noreply.github.com
-          git add people
-          git commit -m "3D people and portraits" || exit 0
+          git add people room set
+          git commit -m "The office, its light, the people and their photos" || exit 0
           git pull --rebase -q origin main
           git push
