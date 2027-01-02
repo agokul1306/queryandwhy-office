@@ -9,7 +9,11 @@ const B = (m, tone) => ({ m, tone }), P = 'Professions/', A = 'Adults/';
 const CAST = { Lakshmi: B(P + 'Business_Female_01', 0), Geetha: B(P + 'Business_Female_03', .6), Ravi: B(A + 'Male_Adult_07', .5), Arjun: B(A + 'Male_Adult_02', .6), Isha: B(A + 'Female_Adult_08', .55), Kavya: B(A + 'Female_Adult_07', .55),
   Priya: B(A + 'Female_Adult_11', .35), Sanjay: B(P + 'Business_Male_05', .2), Divya: B(A + 'Female_Adult_02', .65), Karthik: B(A + 'Male_Adult_20', .6), Neel: B(A + 'Male_Adult_10', .4), Rahul: B(P + 'Business_Male_01', .6), Meera: B(A + 'Female_Adult_15', .5),
   Deepa: B(A + 'Female_Adult_14', .6), Suresh: B(P + 'Business_Male_06', .45), Arvind: B(A + 'Male_Adult_08', .5), Anu: B(A + 'Female_Party_02', .35), Tara: B(A + 'Female_Adult_05', .55), Vikram: B(A + 'Male_Adult_06', .6), Kiran: B('Professions/Wood_Male_01', .15),
-  Nisha: B(A + 'Female_Adult_09', .6), Rohan: B(A + 'Male_Adult_17', .15), Sneha: B(P + 'Business_Female_04', .55), Varun: B(A + 'Male_Adult_01', .6), Pooja: B(A + 'Female_Adult_12', .6), Ajay: B(P + 'Business_Male_03', .6) };
+  Nisha: B(A + 'Female_Adult_09', .6), Rohan: B(A + 'Male_Adult_17', .15), Sneha: B(P + 'Business_Female_04', .55), Varun: B(A + 'Male_Adult_01', .6), Pooja: B(A + 'Female_Adult_12', .6), Ajay: B(P + 'Business_Male_03', .6),
+  // Trendwala newsroom
+  Sathya: B(P + 'Business_Male_02', .6), Nandini: B(P + 'Medical_Female_01', .45), Imran: B(A + 'Male_Adult_15', .2), Swathi: B(A + 'Female_Adult_03', .5), Harish: B(A + 'Male_Adult_04', .35), Keerthi: B(P + 'Sports_Female_02', .5), Ayesha: B(A + 'Female_Adult_06', .45), Manoj: B(A + 'Male_Adult_14', .7), Ganesh: B(P + 'Business_Male_04', .7),
+  // Datanayagan, KAPTN and PolicyPilot
+  Dinesh: B(A + 'Male_Adult_05', .7), Surya: B(A + 'Male_Adult_12', .2), Mohan: B(P + 'Business_Male_07', .7), Fathima: B(A + 'Female_Adult_10', .4) };
 const S = 'all_animations_max_motextr_static/', X = 'all_animations_max_motextr_xy/';
 const CLIPS = { walk: X + '@_walk_neutral.max.fbx', desk: S + '@_sit_table_idle_neutral_01.max.fbx', desk2: S + '@_sit_table_idle_neutral_02.max.fbx', think: S + '@_sit_table_gestic_thoughtful.max.fbx', relax: S + '@_sit_chair_idle_relaxed_01.max.fbx',
   stand: S + '@_idle_neutral_01.max.fbx', stand2: S + '@_idle_neutral_03.max.fbx', talk: S + '@_gestic_talk_neutral_01.max.fbx', talk2: S + '@_gestic_talk_relaxed_01.max.fbx', listen: S + '@_gestic_listen_neutral_01.max.fbx', text: S + '@_cell_phone_textmessage.max.fbx', drink: S + '@_drink_idle.max.fbx', look: S + '@_sit_table_idle_look_around.max.fbx' };
