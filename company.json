@@ -8,7 +8,7 @@
    "goal": "Every match has eleven players, without phone calls.",
    "jobs": {"*": ["App build", "after every change"]}},
   {"id": "dn", "name": "Datanayagan", "what": "SQL in Tamil on YouTube and Instagram", "link": "https://www.instagram.com/datanayagan/", "repo": "datanayagan-autopost", "floor": 2, "lead": "Dinesh", "pods": ["operations"],
-   "goal": "One Tamil lesson every evening.", "off": "Automatic posting is switched off, so you post these yourself.",
+   "goal": "One Tamil lesson every evening.", "paused": "3 January", "off": "Nothing was deleted. Tell Claude when you want it back.",
    "jobs": {"youtube.yml": ["YouTube Short", "switched off"], "instagram.yml": ["Instagram Reel", "switched off"]}}
  ],
  "people": [
