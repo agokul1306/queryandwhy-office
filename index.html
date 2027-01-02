@@ -158,10 +158,11 @@ function face(p){const [shirt,hair,skin]=p.c,l=LOOK[p.n]||{},h=l.h;
 // ---------- GitHub ----------
 async function gh(path,raw){
  const r=await fetch(path.startsWith('http')?path:API+path,{headers:{Authorization:'Bearer '+token,Accept:raw?'application/vnd.github.raw+json':'application/vnd.github+json'},cache:'no-store'});
- if(r.status===401||r.status===403){const e=new Error('The key was refused ('+r.status+'). Make a new one with the steps below.');e.auth=true;throw e}
+ if(r.status===401){const e=new Error('GitHub did not accept this key: it is wrong, deleted or expired. Make a new one with the steps below.');e.auth=true;throw e}
+ if(r.status===403||(r.status===404&&path.startsWith('/actions/runs?'))){const e=new Error(r.headers.get('x-ratelimit-remaining')==='0'?'GitHub is limiting requests from this key. The page tries again every minute.':r.status===404?'This key cannot see the project queryandwhy-autopilot. On GitHub, open Settings, Developer settings, Fine-grained tokens, choose this key and press Edit. Under Repository access select queryandwhy-autopilot, press Update, then refresh this page. If that project is not in the list, you are signed in to a different GitHub account.':'This key is missing a permission. On GitHub, edit the key and set both Actions and Contents to Read-only, press Update, then refresh this page.');e.key=true;throw e}
  if(!r.ok)throw new Error(path+' '+r.status);
  return raw?r.text():r.json()}
-const file=async(p,d)=>{try{return JSON.parse(await gh('/contents/'+p+'?ref=main',true))}catch(e){if(e.auth)throw e;return d}};
+const file=async(p,d)=>{try{return JSON.parse(await gh('/contents/'+p+'?ref=main',true))}catch(e){if(e.auth||e.key)throw e;return d}};
 
 async function load(){
  if(demo)return sample();
@@ -306,7 +307,7 @@ function render(){
  set('clk',`<b>${ist(Date.now())}</b>${ist(Date.now(),{weekday:'long',day:'numeric',month:'long'})}`);
  set('err',err?`<p class="err" style="padding-top:24px">${esc(err)}</p>`:'');
  if(!office)loading??=import('./office3d.js?v=3').then(m=>{office=m.create(ROOMS,{night,hour:hourIST,look:LOOK});office.onpick=a=>{picked=a;here=a.room;card();chips()};$('#scene')?.append(office.el);render()}).catch(e=>{console.warn('3D office not available',e);set('scene','<p style="position:absolute;inset:45% 24px auto;text-align:center;font-weight:600">This browser cannot show the 3D office. The team list below has the same information.</p>')});
- if(!D){set('h1',err?'':'Opening the office…');return}
+ if(!D){set('h1',err?'Not connected yet. The reason is just below the office.':'Opening the office…');return}
  const w=week(D),S=peopleStates(D),[a,b]=headline(D,w);
  set('h1',esc(a));set('h2',esc(b));set('week',weekHtml(w));set('res',results(D));set('found',found(D));set('team',team(D,S));set('scripts',scripts(D));set('act',activity(D));chips();
  if(office){office.update(S);const tot=D.posts.reduce((s,p)=>s+views(p),0),next=nextUp(D)[0];office.board({title:next?'Next to make: '+name(next):'Production',rows:[['Reels posted',D.posts.length],['Ready to post',D.queue.filter(i=>i.status==='approved').length],['Views',fmt(tot)],['Agents',Object.values(ROOMS).reduce((n,R)=>n+R.people.length,0)]]});card()}}
