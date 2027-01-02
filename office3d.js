@@ -8,9 +8,10 @@ const DESK = { Ravi: [-12, -3.6, 0], Isha: [-9.5, -3.6, 0], Arjun: [-7, -3.6, 0]
   Karthik: [-12, -2.7, Math.PI], Priya: [-9.5, -2.7, Math.PI], Neel: [-7, -2.7, Math.PI], Sanjay: [-4.5, -2.7, Math.PI],
   Kavya: [-2, -3.6, 0], Deepa: [4.2, 2.9, 0], Suresh: [6.9, 2.9, 0], Arvind: [9.6, 2.9, 0],
   Vikram: [1.6, -6.6, 0], Meera: [4, -6.6, 0], Anu: [7.8, -6.6, 0], Tara: [11.4, -6.6, 0],
-  Rahul: [1.6, -.8, 0], Kiran: [5.2, -.8, 0], Nisha: [9, -.8, 0], Lakshmi: [14.4, -.8, 0] };
-const ZONES = [['Studio', -7.1, -3.15, 13.9, 6.6, 0xcfd9ff], ['Insights', 6.9, 2.55, 8.2, 3.2, 0xffe9a8], ['Publishing', 2.8, -6.9, 5.2, 3.6, 0xffd7e2], ['Community', 7.8, -6.9, 3, 3.6, 0xc9f0e6],
-  ['Telegram desk', 11.4, -6.9, 3, 3.6, 0xcfe8ff], ['Strategy', 1.6, -1.1, 3, 3.6, 0xded9fb], ['IT', 5.2, -1.1, 3, 3.6, 0xe1e4ea], ['Security', 9, -1.1, 3, 3.6, 0xfbe3c4],
+  Rahul: [1.6, -.8, 0], Kiran: [5.2, -.8, 0], Nisha: [9, -.8, 0], Lakshmi: [14.4, -.8, 0], Geetha: [14.8, -6.6, 0] };
+const SPARE = [[-2, -2.7, Math.PI], [-14.5, -3.6, 0]]; // desks for the specialists HR hires
+const ZONES = [['Studio', -7.9, -3.15, 15.6, 6.6, 0xcfd9ff], ['Insights', 6.9, 2.55, 8.2, 3.2, 0xffe9a8], ['Publishing', 2.8, -6.9, 5.2, 3.6, 0xffd7e2], ['Community', 7.8, -6.9, 3, 3.6, 0xc9f0e6],
+  ['Telegram desk', 11.4, -6.9, 3, 3.6, 0xcfe8ff], ['HR', 14.8, -6.9, 3, 3.6, 0xffd9c7], ['Strategy', 1.6, -1.1, 3, 3.6, 0xded9fb], ['IT', 5.2, -1.1, 3, 3.6, 0xe1e4ea], ['Security', 9, -1.1, 3, 3.6, 0xfbe3c4],
   ['Manager', 14.4, -1.1, 4.2, 4.4, 0xe9f7b0], ['Break area', -9.6, 6.9, 12, 6.4, 0xf3e3cf]];
 // id, x, z, facing, pose, what the person says they are doing
 const SPOT = [['coffee', -14.5, 4.7, -Math.PI / 2, 'cup', 'Making coffee'], ['coffee2', -14.5, 6.1, -Math.PI / 2, 'cup', 'Getting tea'],
@@ -128,8 +129,9 @@ export function create(ROOMS, { night, hour, look = {} }) {
   const nums = textPlane(3.3, 1.8, 150, (g, w, h, d = {}) => { g.fillStyle = '#101828'; g.fillRect(0, 0, w, h); g.fillStyle = '#DDF76A'; g.font = '800 34px Manrope, sans-serif'; g.fillText(d.title || 'Production board', 24, 48); const rows = d.rows || []; rows.forEach(([k, v], i) => { const x = 24 + (i % 2) * (w / 2), y = 130 + Math.floor(i / 2) * 92; g.fillStyle = '#fff'; g.font = '800 52px Manrope, sans-serif'; g.fillText(v, x, y); g.fillStyle = '#aab3d6'; g.font = '600 20px Inter, sans-serif'; g.fillText(k, x, y + 27) }) }); nums.position.set(0, 1.75, .06); nums.paint(); wb.add(nums);
 
   // ---------- team ----------
-  const code = screenTexture(), idleScr = { emissive: 0x000000 }, people = [], desks = {};
+  const code = screenTexture(), idleScr = { emissive: 0x000000 }, people = [], desks = {}, spare = [...SPARE];
   for (const [file, R] of Object.entries(ROOMS)) for (const p of R.people) {
+    if (p.hired) { if (!spare.length) continue; DESK[p.n] = spare.shift() }
     if (!DESK[p.n]) continue;
     const d = desks[p.n] = makeDesk(scene, p.n, R.room, block), b = human(p.n, p.c, look[p.n]); b.root.scale.setScalar(1.12); scene.add(b.root); b.root.traverse(o => o.userData.who = p.n);
     const tag = document.createElement('button'); tag.type = 'button'; tag.className = 'o3tag'; const bub = document.createElement('span'), nm = document.createElement('b'); nm.textContent = p.n; tag.append(bub, nm); tags.append(tag);
