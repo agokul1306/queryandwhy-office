@@ -1,5 +1,13 @@
 {
  "owner": {"n": "Gokul", "r": "Owner"},
+ "culture": [
+  "Say what already works, then what has to change.",
+  "Talk about the work, never about the person.",
+  "Send it back to the colleague who can fix it, with the exact line.",
+  "Fix it at the root, say what you changed, and bring it back for a new check.",
+  "Kind words never lower the bar: nothing goes out until it is right.",
+  "Ask for help early: first your lead, then Claude."
+ ],
  "teams": [
   {"id": "content", "name": "Content", "lead": "Ravi", "goal": "Three good Reels ready at all times"},
   {"id": "quality", "name": "Quality", "lead": "Sanjay", "goal": "Nothing wrong or boring goes out"},
