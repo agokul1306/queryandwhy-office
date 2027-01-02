@@ -1,0 +1,28 @@
+{
+ "departments": [
+  {"id": "qw", "name": "Query & Why", "what": "SQL and data Reels on Instagram", "link": "https://www.instagram.com/queryandwhy/", "floor": 1, "lead": "Lakshmi"},
+  {"id": "tw", "name": "Trendwala", "what": "News cards and Reels on Instagram", "link": "https://www.instagram.com/trendwala_in/", "repo": "trendwala-bot", "floor": 2, "lead": "Sathya", "pods": ["content", "growth"],
+   "goal": "Be first with true news that people share",
+   "jobs": {"radar.yml": ["Viral radar", "every 15 minutes"], "generate.yml": ["News cards", "when you send a topic"], "roundup.yml": ["Top 5 carousel", "7:57 pm every day"], "explainer.yml": ["Explainer", "when a story is big"], "analytics.yml": ["Numbers", "every 3 hours"], "maintain.yml": ["Upkeep", "when needed"], "deploy-worker.yml": ["Publishing desk", "after a change"]}},
+  {"id": "ka", "name": "KAPTN", "what": "Cricket team app for Android and web", "link": "https://agokul1306.github.io/team-call/", "repo": "team-call", "floor": 2, "lead": "Surya", "pods": ["quality"],
+   "goal": "Every match has eleven players, without phone calls.",
+   "jobs": {"*": ["App build", "after every change"]}},
+  {"id": "dn", "name": "Datanayagan", "what": "SQL in Tamil on YouTube and Instagram", "link": "https://www.instagram.com/datanayagan/", "repo": "datanayagan-autopost", "floor": 2, "lead": "Dinesh", "pods": ["operations"],
+   "goal": "One Tamil lesson every evening.", "off": "Automatic posting is switched off, so you post these yourself.",
+   "jobs": {"youtube.yml": ["YouTube Short", "switched off"], "instagram.yml": ["Instagram Reel", "switched off"]}}
+ ],
+ "people": [
+  {"n": "Sathya", "r": "News editor", "d": "tw", "pod": "office", "job": "radar.yml", "to": "Lakshmi", "does": "Leads Trendwala: picks which story is big enough for a post", "decides": "Posts a story only when its score is high enough", "gives": "Chosen story to Imran", "needs": "More people reached per post"},
+  {"n": "Nandini", "r": "Trend scout", "d": "tw", "pod": "content", "job": "radar.yml", "to": "Sathya", "does": "Looks at Google Trends and news every 15 minutes", "decides": "Which stories are rising fast", "gives": "Rising stories to Sathya", "needs": "Find big stories early"},
+  {"n": "Imran", "r": "Fact checker", "d": "tw", "pod": "content", "job": "radar.yml", "to": "Sathya", "does": "Checks every fact with at least two news outlets", "decides": "Stops a story that only one outlet reports", "gives": "Checked facts to Swathi", "needs": "No false news, ever"},
+  {"n": "Swathi", "r": "News writer", "d": "tw", "pod": "content", "job": "radar.yml", "to": "Sathya", "does": "Writes the headline, the card and the caption", "decides": "The words of the headline", "gives": "Text to Harish", "needs": "Headlines people stop for"},
+  {"n": "Harish", "r": "Card designer", "d": "tw", "pod": "content", "job": "radar.yml", "to": "Sathya", "does": "Makes the picture and the news card", "decides": "Picture and template", "gives": "Card to Keerthi", "needs": "Cards that are easy to read"},
+  {"n": "Keerthi", "r": "Reel editor", "d": "tw", "pod": "content", "job": "radar.yml", "to": "Sathya", "does": "Turns the card into a Reel with music", "decides": "Movement and music", "gives": "Reel to Ganesh", "needs": "Reels people watch to the end"},
+  {"n": "Ayesha", "r": "Carousel editor", "d": "tw", "pod": "content", "job": "roundup.yml", "to": "Sathya", "does": "Makes the evening carousel and explains big stories", "decides": "Which stories go into the evening round-up", "gives": "Carousel to Ganesh", "needs": "Carousels people save"},
+  {"n": "Ganesh", "r": "Publisher", "d": "tw", "pod": "growth", "job": "deploy-worker.yml", "to": "Sathya", "does": "Posts to Instagram and answers your messages to the Trendwala bot", "decides": "Nothing alone: posts what is approved", "gives": "Live post to Manoj", "needs": "Post without errors"},
+  {"n": "Manoj", "r": "Analyst", "d": "tw", "pod": "growth", "job": "analytics.yml", "to": "Sathya", "does": "Reads the Instagram numbers every 3 hours and studies two rival pages", "decides": "Which topics and hours get more weight", "gives": "Lessons to Sathya", "needs": "Lessons that raise the reach"},
+  {"n": "Surya", "r": "Product lead", "d": "ka", "pod": "quality", "job": "*", "to": "Lakshmi", "does": "Leads the KAPTN cricket app and decides what comes next with you", "decides": "What goes into the next version", "gives": "Changes to Mohan", "needs": "Players who really use it"},
+  {"n": "Mohan", "r": "App builder", "d": "ka", "pod": "quality", "job": "*", "to": "Surya", "does": "Builds the web version and the Android app after every change", "decides": "Releases only a build that worked", "gives": "New version to the team", "needs": "Every build works"},
+  {"n": "Dinesh", "r": "Channel manager", "d": "dn", "pod": "operations", "job": "instagram.yml", "to": "Lakshmi", "does": "Looks after the Tamil SQL channel", "decides": "Nothing alone: you record and post", "gives": "Reminders to you", "needs": "One lesson every evening"}
+ ]
+}

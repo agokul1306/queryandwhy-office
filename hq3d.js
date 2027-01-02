@@ -10,7 +10,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 const FONT = '"Bricolage Grotesque", sans-serif';
 
 // ---------- people, shared by the office and the meeting ----------
-const MEN = new Set(['Ravi', 'Arjun', 'Karthik', 'Neel', 'Sanjay', 'Vikram', 'Rahul', 'Kiran', 'Suresh', 'Arvind', 'Rohan', 'Varun', 'Ajay']);
+const MEN = new Set(['Ravi', 'Arjun', 'Karthik', 'Neel', 'Sanjay', 'Vikram', 'Rahul', 'Kiran', 'Suresh', 'Arvind', 'Rohan', 'Varun', 'Ajay', 'Sathya', 'Imran', 'Harish', 'Manoj', 'Ganesh', 'Dinesh', 'Surya', 'Mohan']);
 const gltf = new GLTFLoader(); gltf.setMeshoptDecoder(MeshoptDecoder); const cache = {};
 const file = n => cache[n] ??= gltf.loadAsync(`people/${n}.glb?v=2`);
 export async function person(name) {
@@ -51,7 +51,7 @@ const room = (k, small) => made[k + small] ??= (async () => { const v = '.webp?v
   light.channel = floor.channel = 1; const tex = { floor: f2, oak, rug }, mats = {}; env.mapping = T.EquirectangularReflectionMapping;
   g.scene.traverse(o => { if (!o.isMesh) return; const n = o.material.name, l = n === 'floor' ? floor : o.geometry.attributes.color ? null : light; o.material = mats[n + !!l] ??= lit(n, k, tex, l); o.matrixAutoUpdate = false; o.updateMatrix() }); return { root: g.scene, env } })();
 
-export function create(list, { hour, night }) {
+export function create(list, { hour, night, name = 'Query & Why' }) {
   const el = document.createElement('div'); el.className = 'hq'; const canvas = document.createElement('canvas'); canvas.setAttribute('role', 'img'); canvas.setAttribute('aria-label', '3D office with the agents at work'); const tags = document.createElement('div'); tags.className = 'tags'; el.append(canvas, tags);
   const gl = new T.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' }); gl.shadowMap.enabled = true; gl.shadowMap.type = T.PCFSoftShadowMap; gl.toneMapping = T.NeutralToneMapping; gl.autoClear = false;
   const back = new T.Scene(), s = new T.Scene(), front = new T.Scene(), cam = new T.PerspectiveCamera(27, 1, .5, 120), small = () => el.clientWidth < 700; // room, then people, then glass
@@ -63,13 +63,13 @@ export function create(list, { hour, night }) {
   const sky = () => { const h = hour(); return h >= 18 || h < 6 ? 1 : 0 };
 
   // the big screen
-  const wall = paint(1710, 660, (g, w, h, d) => { const bg = g.createLinearGradient(0, 0, w, h); bg.addColorStop(0, '#16235c'); bg.addColorStop(1, '#0a1030'); g.fillStyle = bg; g.fillRect(0, 0, w, h); if (!d) return; const F = (z, c, b = 700) => { g.font = `${b} ${z}px ${FONT}`; g.fillStyle = c }; F(34, '#aebcf5', 600); g.fillText('Next Reel', 60, 88); F(d.title.length > 32 ? 56 : 70, '#fff'); g.fillText(d.title, 60, 162);
+  const wall = paint(1710, 660, (g, w, h, d) => { const bg = g.createLinearGradient(0, 0, w, h); bg.addColorStop(0, '#16235c'); bg.addColorStop(1, '#0a1030'); g.fillStyle = bg; g.fillRect(0, 0, w, h); if (!d) return; const F = (z, c, b = 700) => { g.font = `${b} ${z}px ${FONT}`; g.fillStyle = c }; F(34, '#aebcf5', 600); g.fillText(d.head || 'Next Reel', 60, 88); F(d.title.length > 32 ? 56 : 70, '#fff'); g.fillText(d.title, 60, 162);
     d.kpis.forEach(([a, b], i) => { const x = 60 + i * 300; F(92, i ? '#fff' : '#d4f53c'); g.fillText(b, x, 306); F(28, '#aebcf5', 500); g.fillText(a, x, 350) }); const mx = Math.max(1, ...d.bars.map(b => b.v)), n = Math.max(8, d.bars.length), bw = 1590 / n; d.bars.forEach((b, i) => { const L = 10 + 190 * b.v / mx, x = 60 + i * bw; g.fillStyle = b.am ? '#d4f53c' : '#5d7dff'; g.beginPath(); g.roundRect(x, 608 - L, bw - 24, L, 8); g.fill() }) });
   const ws = add(new T.PlaneGeometry(5.8, 2.2), new T.MeshBasicMaterial({ map: wall.t, toneMapped: false }), .4, 1.72, -Z + .228);
   // screens on the desks
   const face = f => paint(512, 300, f), rr = (g, x, y, w, h, c, r = 8) => { g.fillStyle = c; g.beginPath(); g.roundRect(x, y, w, h, r); g.fill() };
   const scr = { code: face((g, w, h, t = 0) => { rr(g, 0, 0, w, h, '#f5f7fd', 0); rr(g, 0, 0, 92, h, '#1b2a6b', 0); for (let i = 0; i < 5; i++) rr(g, 16, 22 + i * 30, i === t % 5 ? 60 : 44, 12, i === t % 5 ? '#d4f53c' : '#5d74c9', 6); rr(g, 112, 20, 240, 176, '#ffffff'); for (let i = 0; i < 8; i++) { const r = (i + t) * 7919 % 97; rr(g, 126 + r % 3 * 14, 34 + i * 19, 60 + r * 1.3, 9, ['#2f5bff', '#8d9bd8', '#ea8468', '#1d2433'][r % 4], 4) } rr(g, 368, 20, 126, 176, '#2f5bff'); for (let i = 0; i < 6; i++) { const q = 20 + (i * 37 + t * 11) % 110; rr(g, 380 + i * 18, 180 - q, 11, q, '#d4f53c', 4) } rr(g, 112, 212, 382, 66, '#ffffff'); for (let i = 0; i < 9; i++) rr(g, 126 + i * 40, 226, 28, 38, i <= t % 9 ? '#2f5bff' : '#d9def0', 5) }),
-    off: face((g, w, h) => { const b = g.createLinearGradient(0, 0, w, h); b.addColorStop(0, '#2f5bff'); b.addColorStop(1, '#1a2f9c'); g.fillStyle = b; g.fillRect(0, 0, w, h); g.fillStyle = '#fff'; g.font = `700 44px ${FONT}`; g.textAlign = 'center'; g.fillText('Query & Why', w / 2, h / 2 + 14) }), bad: face((g, w, h) => { g.fillStyle = '#e5484d'; g.fillRect(0, 0, w, h); g.fillStyle = '#fff'; g.font = `700 52px ${FONT}`; g.textAlign = 'center'; g.fillText('Run failed', w / 2, h / 2 + 16) }) };
+    off: face((g, w, h) => { const b = g.createLinearGradient(0, 0, w, h); b.addColorStop(0, '#2f5bff'); b.addColorStop(1, '#1a2f9c'); g.fillStyle = b; g.fillRect(0, 0, w, h); g.fillStyle = '#fff'; g.font = `700 44px ${FONT}`; g.textAlign = 'center'; g.fillText(name, w / 2, h / 2 + 14) }), bad: face((g, w, h) => { g.fillStyle = '#e5484d'; g.fillRect(0, 0, w, h); g.fillStyle = '#fff'; g.font = `700 52px ${FONT}`; g.textAlign = 'center'; g.fillText('Run failed', w / 2, h / 2 + 16) }) };
   const mats = Object.fromEntries(Object.entries(scr).map(([k, v]) => [k, new T.MeshBasicMaterial({ map: v.t })])), pane = new T.PlaneGeometry(.645, .36);
   function desk(x, z, r) { const at = (a, b) => [x + Math.cos(r) * a + Math.sin(r) * b, z - Math.sin(r) * a + Math.cos(r) * b], p = at(0, .222), m = add(pane, mats.off, p[0], 1.163, p[1]); m.rotation.y = r + Math.PI; const c = at(0, -.25); block(c[0], c[1], 1.3, .9); return { screen: m, seat: at(0, -.66), side: at(0, -1.45), guest: at(.95, -1.25), r } }
   const slots = {}; for (const [t, [x, z, n]] of Object.entries(POD)) { slots[t] = []; for (let i = 0; i < n; i++) for (const k of [-1, 1]) slots[t].push(() => desk(x + (i - (n - 1) / 2) * 1.7, z + k * .43, k < 0 ? 0 : Math.PI)) }
@@ -83,9 +83,9 @@ export function create(list, { hour, night }) {
 
   // ---------- team ----------
   const people = []; let ready = 0;
-  for (const p of list) { const d = OFFICE[p.n] ? desk(...OFFICE[p.n], 0) : slots[p.team]?.shift()?.(); if (!d) continue; const tag = document.createElement('button'); tag.type = 'button'; tag.className = 'tag'; tag.innerHTML = '<span hidden></span><b></b>'; tag.lastChild.textContent = p.n; if (p.lead) tag.classList.add('lead'); tags.append(tag);
+  for (const p of list) { const d = OFFICE[p.office || p.n] ? desk(...OFFICE[p.office || p.n], 0) : slots[p.team]?.shift()?.(); if (!d) continue; const tag = document.createElement('button'); tag.type = 'button'; tag.className = 'tag'; tag.innerHTML = '<span hidden></span><b></b>'; tag.lastChild.textContent = p.n; if (p.lead) tag.classList.add('lead'); tags.append(tag);
     const a = { p, d, tag, state: 'idle', line: '', here: !night(), pos: [...d.side], path: [], goal: null, ang: d.r, mode: 'stand', wait: Math.random() * 4, ph: Math.random() * 9, next: 0, detail: {}, act: '' }; tag.onclick = () => api.pick(a); people.push(a) }
-  while (slots.content.length) slots.content.shift()(); // free desks: open positions
+  for (const q of Object.values(slots)) while (q.length) q.shift()(); // free desks: open positions
   (async () => { const q = [...people].sort((a, b) => !!b.p.lead - !!a.p.lead), load = async () => { let a; while ((a = q.shift())) try { a.b = await person(a.p.n); s.add(a.b.root); a.dot = add(dotG, dotM, 0, .034, 0, s); a.dot.visible = false; a.b.root.traverse(o => o.userData.who = a); ready++; api.onload?.(ready, people.length) } catch (e) { console.warn('could not load', a.p.n, e) } }; await Promise.all([load(), load(), load(), load()]) })();
 
   // ---------- walking ----------
