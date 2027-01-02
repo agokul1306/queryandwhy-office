@@ -1,0 +1,36 @@
+name: Build the people
+
+on:
+  workflow_dispatch:
+  push:
+    paths: ['tools/**']
+
+permissions:
+  contents: write
+
+jobs:
+  people:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install the converters
+        run: |
+          npm init -y > /dev/null
+          npm i --no-save fbx2gltf@0.9.7-p1 @gltf-transform/core@4 @gltf-transform/functions@4 @gltf-transform/extensions@4 meshoptimizer sharp three@0.180.0 playwright
+          npx playwright install --with-deps chromium
+      - name: Convert the 3D people and their movements
+        run: node tools/people.mjs
+      - name: Take the portraits
+        run: node tools/portraits.mjs
+      - name: Save
+        run: |
+          git config user.name queryandwhy-bot
+          git config user.email bot@users.noreply.github.com
+          git add people
+          git commit -m "3D people and portraits" || exit 0
+          git pull --rebase -q origin main
+          git push
