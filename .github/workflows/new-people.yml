@@ -1,0 +1,49 @@
+name: New colleagues
+
+# Builds only the people in tools/people.mjs who do not have a 3D figure yet, and takes their photo.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  hire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13' }
+      - name: Who is new?
+        id: who
+        run: |
+          NEW=$(grep -oE "[A-Z][a-z]+: B\(" tools/people.mjs | cut -d: -f1 | sort -u | while read n; do [ -f "people/$n.glb" ] && [ -f "people/$n.webp" ] || echo "$n"; done | paste -sd, -)
+          echo "new=$NEW" | tee -a "$GITHUB_OUTPUT"
+      - name: Build the figures
+        if: steps.who.outputs.new != ''
+        env: { ONLY: '${{ steps.who.outputs.new }}' }
+        run: |
+          npm init -y > /dev/null
+          npm i --no-save fbx2gltf@0.9.7-p1 @gltf-transform/core@4 @gltf-transform/functions@4 @gltf-transform/extensions@4 meshoptimizer sharp
+          node tools/people.mjs
+          node tools/plain.mjs tools/blender/out/plain
+      - name: Take the photos
+        if: steps.who.outputs.new != ''
+        working-directory: tools/blender
+        run: |
+          sudo apt-get update -q && sudo apt-get install -yq libxi6 libxrender1 libxkbcommon0 libsm6 libgl1 libegl1 libxxf86vm1 libxfixes3
+          pip install -q bpy==5.3.1 pillow
+          python tex.py && python photos.py all 96
+      - name: Save
+        if: steps.who.outputs.new != ''
+        run: |
+          node tools/pictures.mjs tools/blender/out
+          git config user.name queryandwhy-bot
+          git config user.email bot@users.noreply.github.com
+          git add people
+          git commit -m "New colleagues: ${{ steps.who.outputs.new }}" || exit 0
+          git pull --rebase -q origin main
+          git push
