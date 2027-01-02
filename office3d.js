@@ -3,13 +3,14 @@
 import * as T from 'https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js';
 
 const C = { floor: 0xe9dfca, wall: 0xf7f3ea, wood: 0xc99f6e, dark: 0x1d2640, lime: 0xddf76a, cobalt: 0x345cff, red: 0xff4d3d, green: 0x3f8f2a, white: 0xffffff, steel: 0x8a94b8 };
-const HAIR = { Meera: 'long', Divya: 'bun', Priya: 'long', Tara: 'bun', Anu: 'long', Nisha: 'bun', Isha: 'long', Lakshmi: 'bun' };
+const HAIR = { Kavya: 'long', Deepa: 'bun', Meera: 'long', Divya: 'bun', Priya: 'long', Tara: 'bun', Anu: 'long', Nisha: 'bun', Isha: 'long', Lakshmi: 'bun' };
 // [x, z, turn]: the desk; its owner sits on the -z side and faces +z before the turn
 const DESK = { Ravi: [-12, -3.6, 0], Isha: [-9.5, -3.6, 0], Arjun: [-7, -3.6, 0], Divya: [-4.5, -3.6, 0],
   Karthik: [-12, -2.7, Math.PI], Priya: [-9.5, -2.7, Math.PI], Neel: [-7, -2.7, Math.PI], Sanjay: [-4.5, -2.7, Math.PI],
+  Kavya: [-2, -3.6, 0], Deepa: [4.2, 2.9, 0], Suresh: [6.9, 2.9, 0], Arvind: [9.6, 2.9, 0],
   Vikram: [1.6, -6.6, 0], Meera: [4, -6.6, 0], Anu: [7.8, -6.6, 0], Tara: [11.4, -6.6, 0],
   Rahul: [1.6, -.8, 0], Kiran: [5.2, -.8, 0], Nisha: [9, -.8, 0], Lakshmi: [14.4, -.8, 0] };
-const ZONES = [['Studio', -8.25, -3.15, 11.6, 6.6, 0xcfd9ff], ['Publishing', 2.8, -6.9, 5.2, 3.6, 0xffd7e2], ['Community', 7.8, -6.9, 3, 3.6, 0xc9f0e6],
+const ZONES = [['Studio', -7.1, -3.15, 13.9, 6.6, 0xcfd9ff], ['Insights', 6.9, 2.55, 8.2, 3.2, 0xffe9a8], ['Publishing', 2.8, -6.9, 5.2, 3.6, 0xffd7e2], ['Community', 7.8, -6.9, 3, 3.6, 0xc9f0e6],
   ['Telegram desk', 11.4, -6.9, 3, 3.6, 0xcfe8ff], ['Strategy', 1.6, -1.1, 3, 3.6, 0xded9fb], ['IT', 5.2, -1.1, 3, 3.6, 0xe1e4ea], ['Security', 9, -1.1, 3, 3.6, 0xfbe3c4],
   ['Manager', 14.4, -1.1, 4.2, 4.4, 0xe9f7b0], ['Break area', -9.6, 6.9, 12, 6.4, 0xf3e3cf]];
 // id, x, z, facing, pose, what the person says they are doing

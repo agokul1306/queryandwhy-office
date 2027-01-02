@@ -145,13 +145,15 @@ const STUDIO=[
  {n:'Arjun',r:'Script writer',c:['#167375','#221820','#cf8153'],d:'Writes the script: hook, mistake, fix, quiz'},
  {n:'Divya',r:'Fact and logic checker',c:['#e0563f','#2b1c1f','#b66642'],d:'Runs the SQL and checks every claim'},
  {n:'Karthik',r:'Editor',c:['#101828','#1e1518','#c27b50'],d:'Scores hook, clarity, flow and payoff; cuts filler'},
+ {n:'Kavya',r:'Caption editor',c:['#e11d74','#2a1a1f','#cf8153'],d:'Makes the caption easy to find in search and the question easy to answer'},
  {n:'Priya',r:'Video editor',c:['#ff8a3d','#30232a','#d08a5c'],d:'Voices, Style A animation, music and sound'},
  {n:'Neel',r:'Visual checker',c:['#8b5cf6','#1f1719','#cf8153'],d:'Looks at real frames of the finished video for cut-off or hidden text'},
- {n:'Sanjay',r:'Approver',c:['#2f7d14','#251b1e','#b8744a'],d:'Approves Reels that pass review; you can still reject'}];
+ {n:'Sanjay',r:'Approver',c:['#2f7d14','#251b1e','#b8744a'],d:'Decides alone: approves a Reel or sends it back to be fixed'}];
 const ROOMS={
  'make.yml':{room:'Studio',people:STUDIO},
  'approvals.yml':{room:'Telegram desk',people:[{n:'Tara',r:'Telegram desk',c:['#3aa0ff','#231a20','#c98255'],d:'Reads your taps and notes, starts jobs when they are due'}]},
  'daily.yml':{room:'Publishing',people:[{n:'Vikram',r:'Publisher',c:['#d6336c','#2a1f22','#b66642'],d:'Posts the next approved Reel to Instagram'},{n:'Meera',r:'Researcher',c:['#7c4dff','#3a2629','#b56a44'],d:'Studies top data creators and finds hooks that work'}]},
+ 'insights.yml':{room:'Insights',people:[{n:'Deepa',r:'Watch-time analyst',c:['#0891b2','#2a1d22','#c98255'],d:'Finds where viewers swipe away or stop watching'},{n:'Suresh',r:'Post doctor',c:['#15803d','#231a20','#b8744a'],d:'Checks every Reel one day after posting and names its weakest point'},{n:'Arvind',r:'Experiment keeper',c:['#ca8a04','#1f1719','#c27b50'],d:'Compares posting times, formats and lengths, and tells the writer what to try next'}]},
  'community.yml':{room:'Community',people:[{n:'Anu',r:'Community manager',c:['#12a18c','#2c1e22','#cf8153'],d:'Answers comments and learns what confused people'}]},
  'weekly.yml':{room:'Strategy',people:[{n:'Rahul',r:'Analyst',c:['#5b48d9','#1f1719','#c27b50'],d:'Reads the numbers each Sunday and plans the week'}]},
  'llm-check.yml':{room:'IT',people:[{n:'Kiran',r:'IT check',c:['#6b7280','#2a1d22','#b8744a'],d:'Checks the AI writers are reachable before posting'}]},
@@ -182,13 +184,13 @@ const file=async(p,d)=>{try{return JSON.parse(await gh('/contents/'+p+'?ref=main
 
 async function load(){
  if(demo)return sample();
- const [runs,queue,backlog,runlog,posts,state,config,community,manager]=await Promise.all([
+ const [runs,queue,backlog,runlog,posts,state,config,community,manager,tests]=await Promise.all([
   gh('/actions/runs?per_page=60'),file('data/queue.json',[]),file('data/backlog.json',[]),file('data/runlog.json',[]),
-  file('data/posts.json',[]),file('data/state.json',{}),file('config.json',{}),file('data/community.json',null),file('data/manager.json',null)]);
+  file('data/posts.json',[]),file('data/state.json',{}),file('config.json',{}),file('data/community.json',null),file('data/manager.json',null),file('data/experiments.json',[])]);
  const live=runs.workflow_runs.filter(r=>r.status!=='completed');
  const jobs={};await Promise.all(live.map(async r=>{try{jobs[r.id]=(await gh(`/actions/runs/${r.id}/jobs`)).jobs}catch(e){}}));
  const crons={};await Promise.all(Object.keys(ROOMS).map(async f=>{try{const t=await gh('/contents/.github/workflows/'+f+'?ref=main',true);crons[f]=[...t.matchAll(/cron:\s*'([^']+)'/g)].map(m=>m[1])}catch(e){crons[f]=[]}}));
- return {runs:runs.workflow_runs,jobs,queue,backlog,runlog,posts,state,config,community,manager,crons}}
+ return {runs:runs.workflow_runs,jobs,queue,backlog,runlog,posts,state,config,community,manager,tests,crons}}
 
 // ---------- time ----------
 const IST=5.5*3600e3;
@@ -214,7 +216,7 @@ function roomView(file,D,big){
  ${cur?`<div class="step"><b>Now:</b> ${esc(STEP_SAY[st?.name]||st?.name||'Getting ready')} <span class="muted small">(step ${done+1} of ${steps.length||'?'})</span> · <a href="${esc(cur.html_url)}">watch</a></div>`:failed?`<div class="step"><b>Problem:</b> the last run did not finish. <a href="${esc(last.html_url)}">See what happened</a></div>`:''}</div>`}
 function studioSay(p,step){
  if(step!=='Make Reels and send them for approval')return p.r==='Producer'?'Setting up the studio':'Waiting for the studio to open';
- return {Producer:'Picked the next part; watching the line',['Series keeper']:'Checking it fits the course order',['Visual checker']:'Ready to look at the finished video',['Script writer']:'Writing drafts of the script',['Fact and logic checker']:'Running the SQL, checking the story',Editor:'Scoring drafts, cutting filler',['Video editor']:'Voicing and animating the chosen script',Approver:'Waiting for the reviewed Reel'}[p.r]||p.d}
+ return {Producer:'Picked the next part; watching the line',['Series keeper']:'Checking it fits the course order',['Visual checker']:'Ready to look at the finished video',['Caption editor']:'Polishing the caption and the question',['Script writer']:'Writing drafts of the script',['Fact and logic checker']:'Running the SQL, checking the story',Editor:'Scoring drafts, cutting filler',['Video editor']:'Voicing and animating the chosen script',Approver:'Waiting for the reviewed Reel'}[p.r]||p.d}
 function lastSay(file,p,D,last){
  const rl=D.runlog.at(-1),q=D.queue,lastMade=[...q].filter(i=>i.made_at).sort((a,b)=>a.made_at<b.made_at?1:-1)[0];
  switch(p.r){
@@ -222,6 +224,10 @@ function lastSay(file,p,D,last){
   case 'Researcher':return D.state.research_date?`Last research: ${D.state.research_date}`:p.d;
   case 'Series keeper':{const n=nextUp(D)[0];return n?`Next in the series: ${n.part?'SQL '+n.part:'Data Story '+n.number}, ${n.topic}`:p.d}
   case 'Visual checker':{const v=q.filter(i=>i.visual);const l=v.at(-1);return l?(l.visual==='ok'?'Last video looked fine: ':l.visual==='serious'?'Found a problem in: ':'Could not check: ')+l.title:'No video checked yet'}
+  case 'Caption editor':return rl?.caption?(rl.caption==='improved'?'Improved the caption of ':'Kept the caption of ')+rl.id:p.d;
+  case 'Watch-time analyst':{const l=[...D.posts].reverse().find(x=>x.readings?.at(-1)?.watch_s),r=l?.readings.at(-1);return r?`${l.title}: watched ${r.watch_s} s on average`+(r.skip!=null?`, ${Math.round(r.skip)}% swiped away early`:''):p.d}
+  case 'Post doctor':{const l=[...D.posts].reverse().find(x=>x.checkup);return l?`${l.title}: ${l.checkup}`:'The first check-up comes a day after the next Reel'}
+  case 'Experiment keeper':{const t=D.tests?.[0];return t?`${t.best} got ${t.median[0].toLocaleString('en-IN')} views, ${t.other} ${t.median[1].toLocaleString('en-IN')}`+(t.sure?'':' (too early to be sure)'):'Collecting the first results'}
   case 'Office manager':{const m=D.manager?.last;return m?(m.problems.length?m.problems[0]:'No problems on the last round'):p.d}
   case 'Script writer':return rl?`Last hook: “${rl.hook}”`:p.d;
   case 'Fact and logic checker':return rl?`${rl.attempts} attempts on ${rl.id}; ${(rl.issues||[]).filter(x=>!x.startsWith('editor')).length} problems caught`:p.d;
@@ -243,7 +249,7 @@ function board(D){
  const col=(t,items,html)=>`<div class="col"><h3>${t}<span>${items.length}</span></h3>${items.length?items.map(html).join(''):'<div class="muted small">Nothing here</div>'}</div>`;
  return `<div class="board">
  ${col('Next up',next,b=>`<div class="item"><div class="t">${esc(b.topic)}</div><div class="s">${esc(label(b))}${b.recap?' · recap':''}</div></div>`)}
- ${col('Waiting for you',pend,i=>`<div class="item"><div class="t">${esc(i.title)}</div><div class="s">${i.status==='redo'?'Being remade':'Made '+ago(i.made_at)+' · tap ✅ on Telegram'}</div></div>`)}
+ ${col('Being fixed',pend,i=>`<div class="item"><div class="t">${esc(i.title)}</div><div class="s">${'The approver sent it back to be fixed'}</div></div>`)}
  ${col('Approved, in line',appr,(i,k)=>`<div class="item appr ${i.auto_approved?'auto':''}"><div class="t">${esc(i.title)}</div><div class="s">#${k+1} in line · ${i.auto_approved?'<b>auto-approved</b>':'approved by you'}</div></div>`)}
  ${col('Posted',posted,p=>`<div class="item post"><div class="t"><a href="${esc(p.permalink)}">${esc(p.title)}</a></div><div class="s">${ago(p.published)} · ${v(p)}</div></div>`)}
  </div>${retired?`<p class="muted small">${retired} older Reel${retired>1?'s':''} taken off the waiting list and will not be posted as they were.</p>`:''}`}
@@ -274,6 +280,7 @@ const NS='http://www.w3.org/2000/svg';
 const mk=(tag,at={},kids=[])=>{const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);kids.forEach(c=>e.appendChild(c));return e};
 const W=1200,HGT=700,CORR=478,DOOR=[1165,CORR];
 const DESKS={ // desk position for each person (person sits behind it)
+ Kavya:[530,395],Deepa:[735,235],Suresh:[1035,395],Arvind:[885,235],
  Ravi:[110,235],Isha:[250,235],Arjun:[390,235],Divya:[530,235],Karthik:[110,395],Priya:[250,395],Neel:[390,395],Sanjay:[530,395],Meera:[735,235],Lakshmi:[1035,395],
  Tara:[1035,235],Vikram:[885,235],Anu:[735,395],Rahul:[885,395],Kiran:[735,395],Nisha:[885,395]};
 const SPOTS=[['coffee',108,610,'Getting coffee'],['coffee2',150,614,'Getting coffee'],['sofa',318,618,'On a break'],['sofa2',372,618,'On a break'],
@@ -451,7 +458,7 @@ function render(){
  <div class="clock"><div id="clk">${ist(Date.now(),{weekday:'long',hour:'numeric',minute:'2-digit'})} IST</div><div>updated ${ist(Date.now(),{hour:'numeric',minute:'2-digit',second:'2-digit'})}</div><div style="margin-top:8px"><button id="refresh">Refresh</button></div></div></div></header>
  ${err?`<div class="wrap"><p class="err">${esc(err)}</p></div>`:''}
  <div class="floor"><div class="wrap"><div class="scene"><div id="scene-slot"></div><div id="pcard" class="pcard"><p class="muted">Tap a person to zoom in and see their work. Drag to look around.</p></div></div><h2>Rooms</h2><div class="rooms">${roomView('make.yml',D,true)}<div class="side">${roomView('approvals.yml',D)}${roomView('daily.yml',D)}${roomView('community.yml',D)}</div></div>
- <div class="lower">${roomView('weekly.yml',D)}${roomView('llm-check.yml',D)}${roomView('token.yml',D)}${roomView('manager.yml',D)}</div></div></div>
+ <div class="lower">${roomView('insights.yml',D)}${roomView('weekly.yml',D)}${roomView('llm-check.yml',D)}${roomView('token.yml',D)}${roomView('manager.yml',D)}</div></div></div>
  <section><div class="wrap"><h2>Production board</h2>${board(D)}</div></section>
  <section><div class="wrap"><h2>Script lab: the last scripts and how the reviewers scored them</h2>${lab(D)}</div></section>
  <section><div class="wrap"><h2>Shift log</h2>${stats(D)}${log(D)}</div></section>
@@ -487,8 +494,8 @@ function sample(){
  queue:[{id:'sfz-01',title:'Did my biryani order vanish?',status:'approved',auto_approved:8.3,approved_at:h(.1),made_at:h(.1)},{id:'job-02',title:'Why not just copy the file?',status:'pending',made_at:h(.05)},{id:'old',status:'retired'},{id:'old2',status:'retired'}],
  backlog:[{id:'sfz-03',topic:'Tables, rows and columns',part:3,order:3},{id:'ds-01',topic:'Two dashboards, two answers',series:'Data Stories',number:1,path:true,order:4},{id:'job-01',topic:'SELECT columns',part:4,order:5}],
  runlog:[{id:'sfz-01',when:'2027-01-02 00:05',hook:'I closed the app. Did my biryani order vanish?',result:'written',editor_ok:true,attempts:4,drafts:3,scores:{hook:8,clarity:9,flow:8,payoff:8,loop:7,fit:10},issues:['editor: Cut the second definition line']}],
- posts:[{id:'sql-05',title:'SQL 05: Fix one word',published:h(80),permalink:'#',readings:[{views:108,likes:0,saved:0}]}],state:{research_date:'2027-01-01'},config:{},manager:{last:{problems:[]}},community:{handled:{a:'quiz_answer · replied'}},
- crons:{'make.yml':['53 4 * * *','23 9 * * *'],'approvals.yml':['20,50 2-16 * * *'],'daily.yml':['50 3 * * *'],'community.yml':['30 2-18/2 * * *'],'weekly.yml':['43 3 * * 0'],'llm-check.yml':['43 2 * * *'],'token.yml':['17 3 * * 0']}}}
+ posts:[{id:'sql-05',title:'SQL 05: Fix one word',published:h(80),permalink:'#',readings:[{views:108,likes:0,saved:0}]}],state:{research_date:'2027-01-01'},config:{},manager:{last:{problems:[]}},tests:[{test:'posting time',best:'before 1 PM',other:'evening',median:[1628,126],n:[2,5],sure:false}],community:{handled:{a:'quiz_answer · replied'}},
+ crons:{'make.yml':['53 4 * * *','23 9 * * *'],'approvals.yml':['20,50 2-16 * * *'],'daily.yml':['50 3 * * *'],'community.yml':['30 2-18/2 * * *'],'insights.yml':['35 4 * * *'],'weekly.yml':['43 3 * * 0'],'llm-check.yml':['43 2 * * *'],'token.yml':['17 3 * * 0']}}}
 }
 </script>
 </body>
