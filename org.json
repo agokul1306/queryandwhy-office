@@ -1,0 +1,35 @@
+{
+ "owner": {"n": "Gokul", "r": "Owner"},
+ "teams": [
+  {"id": "content", "name": "Content", "lead": "Ravi", "goal": "Three good Reels ready at all times"},
+  {"id": "quality", "name": "Quality", "lead": "Sanjay", "goal": "Nothing wrong or boring goes out"},
+  {"id": "growth", "name": "Growth", "lead": "Rahul", "goal": "More people watch, save and answer"},
+  {"id": "operations", "name": "Operations", "lead": "Tara", "goal": "Everything runs on time, every day"}
+ ],
+ "people": [
+  {"n": "Lakshmi", "r": "Office manager", "to": "Gokul", "does": "Checks that the day's work really happened, follows up with the team leads and sends the evening report", "decides": "Starts a failed job again, or asks for a post that was missed, once a day each", "gives": "Evening report to Gokul", "needs": "Run on time"},
+  {"n": "Geetha", "r": "HR", "to": "Gokul", "does": "Scores every agent on real results, measures the skills we need and runs the trials", "decides": "Hires one specialist at a time, keeps them or lets them go", "gives": "Review to Gokul on Sunday and Wednesday", "needs": "Hires that improve the numbers"},
+  {"n": "Ravi", "r": "Producer", "to": "Lakshmi", "does": "Leads Content: keeps three Reels ready and starts the next one", "decides": "Which Reel is made next, always in course order", "gives": "Next topic to Arjun", "needs": "Keep 3 Reels ready"},
+  {"n": "Arjun", "r": "Script writer", "to": "Ravi", "does": "Writes up to three drafts, each in a different story format", "decides": "The opening line, the story and the example", "gives": "Draft to Isha", "needs": "Scripts that pass all checks"},
+  {"n": "Isha", "r": "Series keeper", "to": "Ravi", "does": "Keeps the SQL course in order and plans no part twice", "decides": "Returns a script that uses SQL viewers have not learned yet", "gives": "Script to Divya", "needs": "No part skipped or repeated"},
+  {"n": "Kavya", "r": "Caption editor", "to": "Ravi", "does": "Makes the caption easy to find in search and the question easy to answer", "decides": "Uses the new caption, or keeps the old one when a check fails", "gives": "Caption to Priya", "needs": "Captions people answer"},
+  {"n": "Priya", "r": "Video editor", "to": "Ravi", "does": "Makes the voices, animation, music and subtitles", "decides": "Pictures, timing and sound within Style A", "gives": "Finished video to Neel", "needs": "Videos with no visual mistakes"},
+  {"n": "Sanjay", "r": "Approver", "to": "Lakshmi", "does": "Leads Quality: gives the final yes or no on every Reel", "decides": "Approves, sends back up to twice, or has it written again when one of your rules is broken", "gives": "Approved Reel to Vikram", "needs": "Decide alone, leave nothing waiting"},
+  {"n": "Divya", "r": "Fact and logic checker", "to": "Sanjay", "does": "Runs the SQL for real and checks every claim and number", "decides": "Stops any script that is wrong", "gives": "Correct script to Karthik", "needs": "Check every script fully"},
+  {"n": "Karthik", "r": "Editor", "to": "Sanjay", "does": "Scores opening, clarity, flow, payoff, ending and topic, and asks for changes", "decides": "Stops a script when any score is under 7", "gives": "Signed-off script to Kavya", "needs": "Scores that match real views"},
+  {"n": "Neel", "r": "Visual checker", "to": "Sanjay", "does": "Looks at pictures from the finished video for cut-off or hidden text", "decides": "Reports a serious problem, after a second look", "gives": "Findings to Sanjay", "needs": "Look at every video"},
+  {"n": "Rahul", "r": "Analyst", "to": "Lakshmi", "does": "Leads Growth: reads all numbers every Sunday and plans the week", "decides": "Which lessons and opening ideas the writer gets", "gives": "Weekly plan to Ravi and Arjun", "needs": "A plan every week"},
+  {"n": "Meera", "r": "Researcher", "to": "Rahul", "does": "Studies top data creators every day", "decides": "Which opening patterns are worth trying", "gives": "Opening ideas to Arjun", "needs": "Fresh ideas every day"},
+  {"n": "Deepa", "r": "Watch-time analyst", "to": "Rahul", "does": "Finds where viewers swipe away or stop watching", "decides": "Which moment of a Reel lost the viewers", "gives": "Findings to Suresh", "needs": "Watch numbers for every Reel"},
+  {"n": "Suresh", "r": "Post doctor", "to": "Rahul", "does": "Checks every Reel one day after posting", "decides": "The weakest point, and what the next script should change", "gives": "Check-up to Arjun and Gokul", "needs": "Check every Reel after a day"},
+  {"n": "Arvind", "r": "Experiment keeper", "to": "Rahul", "does": "Compares posting times, formats, lengths and series", "decides": "When a result is sure enough to use", "gives": "Test results to Arjun", "needs": "Keep the tests running"},
+  {"n": "Anu", "r": "Community manager", "to": "Rahul", "does": "Reads and answers comments, and notes what confused people", "decides": "Which comments to answer", "gives": "Viewers' questions to Arjun", "needs": "Run on time, answer comments"},
+  {"n": "Tara", "r": "Telegram desk", "to": "Lakshmi", "does": "Leads Operations: reads your Telegram messages and starts the jobs when they are due", "decides": "When a scheduled job starts", "gives": "Your notes and rules to Arjun", "needs": "Run on time"},
+  {"n": "Vikram", "r": "Publisher", "to": "Tara", "does": "Posts the next approved Reel every morning and collects the numbers", "decides": "Nothing else: he posts only what Sanjay approved", "gives": "Posted Reel to Deepa and Suresh", "needs": "One Reel every day"},
+  {"n": "Kiran", "r": "IT check", "to": "Tara", "does": "Checks every morning that the AI writers can be reached", "decides": "Raises the alarm before the day starts", "gives": "Alarm to Gokul on Telegram", "needs": "Run on time"},
+  {"n": "Nisha", "r": "Keys and tokens", "to": "Tara", "does": "Renews the Instagram key every Sunday", "decides": "Raises the alarm when the key cannot be renewed", "gives": "Working key to Vikram", "needs": "Run on time"}
+ ],
+ "hires": {"to": "Ravi", "team": "content", "decides": "Suggests up to three changes; Karthik decides if the script got better", "gives": "Improved script to Karthik", "needs": "Better numbers within 3 to 5 Reels"},
+ "jobs": {"make.yml": "Ravi", "daily.yml": "Vikram", "approvals.yml": "Tara", "community.yml": "Anu", "weekly.yml": "Rahul", "insights.yml": "Deepa", "llm-check.yml": "Kiran", "token.yml": "Nisha", "manager.yml": "Lakshmi", "hr.yml": "Geetha"},
+ "flow": ["Ravi", "Arjun", "Isha", "Divya", "Karthik", "Kavya", "Priya", "Neel", "Sanjay", "Vikram", "Suresh", "Rahul"]
+}

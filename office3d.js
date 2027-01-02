@@ -134,7 +134,7 @@ export function create(ROOMS, { night, hour, look = {} }) {
     if (p.hired) { if (!spare.length) continue; DESK[p.n] = spare.shift() }
     if (!DESK[p.n]) continue;
     const d = desks[p.n] = makeDesk(scene, p.n, R.room, block), b = human(p.n, p.c, look[p.n]); b.root.scale.setScalar(1.12); scene.add(b.root); b.root.traverse(o => o.userData.who = p.n);
-    const tag = document.createElement('button'); tag.type = 'button'; tag.className = 'o3tag'; const bub = document.createElement('span'), nm = document.createElement('b'); nm.textContent = p.n; tag.append(bub, nm); tags.append(tag);
+    const tag = document.createElement('button'); tag.type = 'button'; tag.className = 'o3tag'; const bub = document.createElement('span'), nm = document.createElement('b'); nm.textContent = p.n + (p.lead ? ' ★' : ''); tag.append(bub, nm); tags.append(tag);
     const a = { p, file, room: R.room, d, b, tag, bub, state: 'idle', line: '', act: '', here: !night(), pos: [...d.side], path: [], goal: null, ang: d.r, mode: 'stand', wait: Math.random() * 3, ph: Math.random() * 9, work: 'type', next: 0, detail: {} };
     tag.onclick = () => api.pick(a); people.push(a);
   }
@@ -223,7 +223,7 @@ export function create(ROOMS, { night, hour, look = {} }) {
       if (a.bub.textContent !== line) a.bub.textContent = line; a.bub.hidden = !line; a.tag.classList.toggle('on', a === picked); a.tag.classList.toggle('busy', a.state === 'work'); a.tag.classList.toggle('fail', a.state === 'fail'); a.show = a.here && (!small || line || a === picked); a.tag.hidden = !a.show; if (!a.show) continue;
       P.set(a.pos[0], a.mode === 'sit' ? 1.62 : 1.98, a.pos[1]).project(cam); a.tx = (P.x + 1) / 2 * w; a.ty = (1 - P.y) / 2 * h; a.line2 = line }
     // names never cover each other: a name that would sit on another moves up, or hides while somebody is talking there
-    const put = [], tw = a => a.tw ??= a.p.n.length * 7.4 + 18; for (const a of people.filter(a => a.show).sort((p, q) => (q === picked) - (p === picked) || !!q.line2 - !!p.line2 || q.ty - p.ty)) { const bw = a.line2 ? Math.min(224, a.line2.length * 7 + 24) : tw(a), bh = a.line2 ? 24 + (a.line2.length * 7 > 200 ? 52 : 34) : 22; let y = a.ty, k = 0;
+    const put = [], tw = a => a.tw ??= (a.p.n.length + (a.p.lead ? 2 : 0)) * 7.4 + 18; for (const a of people.filter(a => a.show).sort((p, q) => (q === picked) - (p === picked) || !!q.line2 - !!p.line2 || q.ty - p.ty)) { const bw = a.line2 ? Math.min(224, a.line2.length * 7 + 24) : tw(a), bh = a.line2 ? 24 + (a.line2.length * 7 > 200 ? 52 : 34) : 22; let y = a.ty, k = 0;
       const hit = () => put.find(o => Math.abs(o.x - a.tx) < (o.w + bw) / 2 + 2 && y > o.y - o.h - 1 && y - bh < o.y + 1); let o; while ((o = hit()) && k++ < 5) y = o.y - o.h - 2; a.up = (a.up ?? 0) + ((a.ty - y) - (a.up ?? 0)) * .18; if (k >= 5 || a.ty - y > 62 && !a.line2) { a.tag.hidden = true; continue } put.push({ x: a.tx, y, w: bw, h: bh });
       const x = Math.max(bw / 2 + 4, Math.min(w - bw / 2 - 4, a.tx)); a.tag.style.transform = `translate(-50%,-100%) translate(${(a.line2 ? x : a.tx).toFixed(1)}px,${(a.ty - a.up).toFixed(1)}px)`; a.tag.style.zIndex = a.line2 ? 900 : 100 } }
   function frame(now) { raf = requestAnimationFrame(frame); if (!visible || document.hidden || !el.isConnected) { last = now; return } const t = now / 1000, dt = Math.max(0, Math.min(.05, (now - last) / 1000)); last = now; tick = t; light(); visits(t, dt); for (const a of people) { decide(a, t, dt); act(a, calm ? 0 : t, dt) }

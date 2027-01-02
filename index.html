@@ -79,6 +79,14 @@ section{padding:60px 0 0}.lead{color:var(--soft);margin-top:6px;max-width:64ch}
 .room header .on{background:var(--lime);color:#101828;font-weight:700;border-radius:6px;padding:2px 8px}.room header .bad{color:var(--red);font-weight:700}
 .prog{display:flex;gap:3px;margin:10px 0 2px}.prog i{flex:1;height:5px;border-radius:2px;background:var(--line)}.prog i.d{background:var(--ink)}.prog i.c{background:#8fb300;animation:pulse 1.2s infinite}
 .hr td:first-child{width:46%}.hr .n{width:56px}.hr th.n{text-align:right}.hr td:last-child,.hr th:last-child{padding-left:22px}.hr .bad,.sc.bad{color:var(--red);font-weight:800}.hr tbody tr{border-bottom:1px solid var(--line)}
+.boss{margin-top:26px;text-align:center}.own{display:inline-block;background:var(--ink);color:var(--ground);font-weight:800;border-radius:10px;padding:9px 18px}.own span{font-weight:500;opacity:.8}
+.heads{display:grid;grid-template-columns:1fr 1fr;gap:0 56px;text-align:left;position:relative;margin-top:22px;border-top:2px solid var(--ink)}.heads::before{content:"";position:absolute;left:50%;top:-24px;height:22px;border-left:2px solid var(--ink)}.heads .p{border:0;padding-top:14px}
+.tie{margin-top:12px;color:var(--soft)}
+.teams{columns:2;column-gap:56px;margin-top:26px}.under{margin-left:23px;border-left:2px solid var(--line);padding-left:22px}.under .p{position:relative}.under .p::before{content:"";position:absolute;left:-22px;top:33px;width:16px;border-top:2px solid var(--line)}
+.p .on,.p span.bad{font-size:13px;font-weight:700;margin-left:8px}.p .on{background:var(--lime);color:#101828;border-radius:5px;padding:1px 7px}.p span.bad{color:var(--red)}.p.ld .nm{font-size:18px}
+.flow{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:26px 0;counter-reset:f}.flow li{counter-increment:f;position:relative;border-top:2px solid var(--ink);padding-top:16px}.flow li::before{content:counter(f);position:absolute;top:-13px;left:0;background:var(--ink);color:var(--ground);width:24px;height:24px;border-radius:50%;font-size:13px;font-weight:800;display:grid;place-items:center}
+.flow button{border:0;background:none;padding:0 8px 0 0;text-align:left;display:block;width:100%}.flow svg{width:44px;height:44px;display:block;margin-bottom:6px}.flow b{display:block;line-height:1.3}.flow span{font-size:14px;color:var(--soft);line-height:1.35;display:block}
+.rds{padding-bottom:10px}.rd{display:grid;grid-template-columns:230px minmax(0,1fr);gap:20px;padding:16px 0;border-top:1px solid var(--line)}.rd>div{display:grid;grid-template-columns:48px 1fr;column-gap:12px;align-content:start}.rd svg{width:48px;height:48px;grid-row:span 2}.rd b{align-self:end;line-height:1.3}.rd .soft{font-size:15px;line-height:1.35}.rd dl{margin:0;display:grid;grid-template-columns:110px minmax(0,1fr);gap:4px 14px;font-size:15px;line-height:1.45}.rd dt{color:var(--soft)}.rd dd{margin:0}
 .sc{font-style:normal;font-weight:800;font-size:17px;padding-left:6px}
 .p{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:left;border:0;background:none;padding:9px 0;border-bottom:1px solid var(--line)}
 .p:last-child{border:0}.p svg{width:48px;height:48px}.p:hover .nm{text-decoration:underline;text-underline-offset:3px}
@@ -99,9 +107,10 @@ footer{padding:64px 0 48px;color:var(--soft);font-size:14px}
 .setup{max-width:640px;margin:36px 0 80px}.setup h2{margin-bottom:12px}.setup ol{padding-left:22px;line-height:1.6}.setup li{margin-bottom:8px}.setup p{margin-bottom:12px}
 .setup form{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.setup input{flex:1 1 260px;min-height:48px;padding:0 14px;border:2px solid var(--ink);border-radius:10px;background:var(--ground);font-size:16px}
 .setup .primary{min-height:48px;padding:0 18px;border:0;border-radius:10px;background:var(--ink);color:var(--ground);font-weight:800}.muted{color:var(--soft)}
-@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr);gap:36px}.team{columns:1}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr);gap:36px}.teams{columns:1}.flow{grid-template-columns:repeat(3,minmax(0,1fr))}
  .week{grid-template-columns:minmax(0,1fr)}.week li,.week li:first-child{display:grid;grid-template-columns:104px minmax(0,1fr);padding:12px 0;border-left:0;border-bottom:1px solid var(--line)}.week li{grid-template-rows:auto 1fr}.week time{grid-row:span 2;line-height:1.35}.week .t{margin:0}.week .k{grid-column:2}.week time span{display:block}}
-@media(max-width:620px){.wrap{padding:0 18px}section{padding-top:48px}h2{font-size:25px}
+@media(max-width:620px){.heads{grid-template-columns:minmax(0,1fr)}.heads::before{display:none}.under{margin-left:10px;padding-left:14px}.under .p::before{left:-14px;width:9px}.rd{grid-template-columns:minmax(0,1fr);gap:10px}.rd dl{grid-template-columns:96px minmax(0,1fr)}.card{max-height:62%;overflow:auto}
+ .wrap{padding:0 18px}section{padding-top:48px}h2{font-size:25px}
  .hero{height:clamp(520px,82vh,720px)}.title{left:18px;right:18px;top:18px;max-width:none}.title p{font-size:16px;margin-top:8px}.sky-right{display:none}
  .bar{padding:0 0 14px;display:block}.go{flex-wrap:nowrap;overflow-x:auto;padding:0 18px 2px;scrollbar-width:none}.cam{right:18px;bottom:72px;flex-direction:column}#scene{inset:112px 0 58px}
  .card{left:12px;right:12px;width:auto;bottom:74px}.s .in{grid-template-columns:minmax(0,1fr);gap:14px}.res td:first-child{width:40%}.act td:first-child{width:96px;white-space:normal}}
@@ -146,13 +155,13 @@ const ROOMS={
 const FIXED=STUDIO.length;
 let crew='';
 // the specialists HR hired sit in the Studio; true when the group changed
-function staff(D){const h=(D.team?.hired||[]).filter(x=>x.status==='trial'||x.status==='permanent'),k=h.map(x=>x.n).join();STUDIO.splice(FIXED,9,...h.map(x=>({n:x.n,r:x.r,c:x.c,d:x.d,hired:x})));h.forEach(x=>LOOK[x.n]=x.look||{});const ch=k!==crew;crew=k;return ch}
+function staff(D){const h=(D.team?.hired||[]).filter(x=>x.status==='trial'||x.status==='permanent'),k=h.map(x=>x.n).join();STUDIO.splice(FIXED,9,...h.map(x=>({n:x.n,r:x.r,c:x.c,d:x.d,hired:x})));h.forEach(x=>LOOK[x.n]=x.look||{});const L=D.org?.teams.map(t=>t.lead)||[];Object.values(ROOMS).forEach(R=>R.people.forEach(p=>p.lead=L.includes(p.n)));const ch=k!==crew;crew=k;return ch}
 
 // how each person looks, here and in the 3D office
 const LOOK={Geetha:{h:'long',g:1},Isha:{h:'long'},Divya:{h:'bun'},Kavya:{h:'long'},Priya:{h:'long',g:1},Meera:{h:'long'},Tara:{h:'bun'},Anu:{h:'long'},Nisha:{h:'bun',g:1},Lakshmi:{h:'bun',g:1},Deepa:{h:'bun'},
  Ravi:{b:'full'},Arjun:{h:'curly',g:1},Karthik:{b:'full',g:1},Neel:{h:'curly'},Sanjay:{b:'moustache'},Vikram:{h:'quiff'},Rahul:{g:1},Kiran:{h:'quiff',b:'moustache'},Suresh:{b:'moustache',g:1},Arvind:{h:'curly',b:'full'}};
 function face(p){const [shirt,hair,skin]=p.c,l=LOOK[p.n]||{},h=l.h;
- return `<svg viewBox="0 0 64 64" aria-hidden="true"><defs><clipPath id="c${p.n}"><rect width="64" height="64" rx="14"/></clipPath></defs><g clip-path="url(#c${p.n})"><rect width="64" height="64" fill="${shirt}" opacity=".22"/>
+ return `<svg viewBox="0 0 64 64" aria-hidden="true"><defs><clipPath id="c${p.n}"><rect width="64" height="64" rx="14"/></clipPath></defs><g clip-path="url(#c${p.n})"><rect width="64" height="64" fill="#eef2fa"/><rect width="64" height="64" fill="${shirt}" opacity=".26"/>
  ${h==='long'?`<path d="M15 30c0-13 7-20 17-20s17 7 17 20v20H15z" fill="${hair}"/>`:''}${h==='bun'?`<circle cx="32" cy="9" r="7" fill="${hair}"/>`:''}
  <path d="M10 66c0-14 9-20 22-20s22 6 22 20z" fill="${shirt}"/><path d="M26 38h12v9a6 6 0 0 1-12 0z" fill="${skin}"/><path d="M26 41q6 5 12 0v3q-6 5-12 0z" fill="#0002"/>
  <ellipse cx="32" cy="29" rx="13" ry="14.5" fill="${skin}"/>
@@ -171,8 +180,11 @@ async function gh(path,raw){
  return raw?r.text():r.json()}
 const file=async(p,d)=>{try{return JSON.parse(await gh('/contents/'+p+'?ref=main',true))}catch(e){if(e.auth||e.key)throw e;return d}};
 
+let orgFile=null;
 async function load(){
- if(demo)return sample();
+ orgFile??=await fetch('org.json?v=1').then(r=>r.ok?r.json():null).catch(()=>null);
+ const d=demo?sample():await real();d.org=orgFile;return d}
+async function real(){
  const [runs,queue,backlog,runlog,posts,state,config,community,manager,tests,team]=await Promise.all([
   gh('/actions/runs?per_page=60'),file('data/queue.json',[]),file('data/backlog.json',[]),file('data/runlog.json',[]),
   file('data/posts.json',[]),file('data/state.json',{}),file('config.json',{}),file('data/community.json',null),file('data/manager.json',null),file('data/experiments.json',[]),file('data/team.json',null)]);
@@ -270,11 +282,23 @@ function skills(D){const t=D.team;if(!t?.skills)return '<p class="soft">The firs
 function hires(D){const t=D.team;if(!t)return '';const u=h=>t.skills?.find(s=>s.id===h.skill)?.unit||'';
  const li=(a,b)=>`<li><b>${esc(a)}</b><span class="soft">${esc(b)}</span></li>`,day=d=>new Date(d).toLocaleDateString('en-IN',{day:'numeric',month:'long',timeZone:'UTC'});
  return `<ul class="found">${[...(t.hired||[])].reverse().slice(0,4).map(h=>h.status==='left'?li(`${h.n} left, ${h.r}`,`The trial ended on ${day(h.decided)} without a clear improvement.`):li(`${h.n}, ${h.r}`,`${h.status==='trial'?'On trial':'Permanent'} since ${day(h.status==='trial'?h.since:h.decided)}. Hired because ${num(h.now)} ${u(h)}.${h.judged?` Now ${num(h.result)} on ${h.judged} Reel${h.judged>1?'s':''}.`:''}`)).join('')}${(t.next||[]).map(x=>li('Next position: '+x.split(': ')[0],x.split(': ').slice(1).join(': ')+'.')).join('')}</ul>`}
-function team(D,S){const score=Object.fromEntries((D.team?.people||[]).map(x=>[x.role,x]));return Object.entries(ROOMS).map(([file,R])=>{
- const s=S[R.people[0].n],r=s.run,steps=s.state==='work'&&D.jobs[r.id]?.[0]?.steps||[];
- const tag=s.state==='work'?`<span class="on">Working, ${mins(r.run_started_at||r.created_at)} min</span>`:s.state==='fail'?`<span><a class="bad" href="${esc(r.html_url)}">Last run failed, see why</a></span>`:`<span>Next: ${esc(s.next)}</span>`;
- return `<div class="room"><header><h3>${esc(R.room)}</h3>${tag}</header>${steps.length?`<div class="prog" role="img" aria-label="Step ${steps.filter(x=>x.status==='completed').length+1} of ${steps.length}">${steps.map(x=>`<i class="${x.status==='completed'?'d':x.status==='in_progress'?'c':''}"></i>`).join('')}</div>`:''}
- ${R.people.map(p=>`<button class="p" data-who="${p.n}">${face(p)}<span><span class="nm">${p.n} <span>${esc(p.r)}</span></span><br><span class="say">${esc(s.state==='work'?S[p.n].line||p.d:S[p.n].last||p.d)}</span></span>${score[p.r]?.score!=null?`<em class="sc ${score[p.r].score<70?'bad':''}" title="${esc(score[p.r].why)}">${score[p.r].score}</em>`:''}</button>`).join('')}</div>`}).join('')}
+const P=n=>Object.values(ROOMS).flatMap(R=>R.people).find(p=>p.n===n);
+// what each person is responsible for, from org.json; the specialists HR hired share one definition
+function def(p){const o=D?.org;if(!o||!p)return null;return o.people.find(x=>x.n===p.n)||(p.hired?{n:p.n,r:p.r,does:p.d,...o.hires}:null)}
+function members(t){const o=D.org;return [...o.people.filter(x=>x.to===t.lead).map(x=>x.n),...(t.id===o.hires.team?STUDIO.slice(FIXED).map(p=>p.n):[])]}
+function row(n,S,score,lead){const p=P(n),s=S[n];if(!p||!s)return '';const x=score[p.r];
+ return `<button class="p ${lead?'ld':''}" data-who="${n}">${face(p)}<span><span class="nm">${n} <span>${esc(p.r)}</span></span>${s.state==='work'?'<span class="on">Working</span>':s.state==='fail'?'<span class="bad">Last run failed</span>':''}<br><span class="say">${esc(s.state==='work'?s.line||p.d:s.last||p.d)}</span></span>${x?.score!=null?`<em class="sc ${x.score<70?'bad':''}" title="${esc(x.why)}">${x.score}</em>`:''}</button>`}
+function team(D,S){const o=D.org;if(!o)return '<p class="err">The team list could not load. Refresh the page.</p>';
+ const score=Object.fromEntries((D.team?.people||[]).map(x=>[x.role,x])),r=S.Ravi?.run,steps=S.Ravi?.state==='work'&&D.jobs[r.id]?.[0]?.steps||[];
+ return `<div class="boss"><div class="own">${esc(o.owner.n)} <span>${esc(o.owner.r)}</span></div><div class="heads">${o.people.filter(x=>x.to===o.owner.n).map(x=>row(x.n,S,score,1)).join('')}</div></div>
+ <p class="tie">The four team leads report to Lakshmi. Geetha reports to ${esc(o.owner.n)} directly, because she also scores Lakshmi.</p>
+ <div class="teams">${o.teams.map(t=>`<div class="room"><header><h3>${esc(t.name)}</h3><span>${esc(t.goal)}</span></header>${t.id==='content'&&steps.length?`<div class="prog" role="img" aria-label="Step ${steps.filter(x=>x.status==='completed').length+1} of ${steps.length}">${steps.map(x=>`<i class="${x.status==='completed'?'d':x.status==='in_progress'?'c':''}"></i>`).join('')}</div>`:''}
+ ${row(t.lead,S,score,1)}<div class="under">${members(t).map(n=>row(n,S,score)).join('')}</div></div>`).join('')}</div>`}
+function flow(D){const o=D.org;if(!o)return '';return o.flow.map(n=>{const p=P(n);return p?`<li><button data-who="${n}">${face(p)}<b>${n}</b><span>${esc(p.r)}</span></button></li>`:''}).join('')}
+const seen=new Set(['top']);
+function roles(D){const o=D.org;if(!o)return '';const line=x=>`<div class="rd"><div>${face(P(x.n))}<b>${x.n}</b><span class="soft">${esc(x.r)}</span></div><dl><dt>Reports to</dt><dd>${esc(x.to)}</dd><dt>Does</dt><dd>${esc(x.does)}</dd><dt>Decides alone</dt><dd>${esc(x.decides)}</dd><dt>Hands over</dt><dd>${esc(x.gives)}</dd><dt>Judged on</dt><dd>${esc(x.needs)}</dd></dl></div>`;
+ const g=(id,t,sub,ns)=>`<details class="s" data-role="${id}" ${seen.has(id)?'open':''}><summary><b>${esc(t)}</b><em>${ns.length} people</em><small>${esc(sub)}</small></summary><div class="rds">${ns.map(n=>def(P(n))).filter(Boolean).map(line).join('')}</div></details>`;
+ return g('top','Management','Reports to '+o.owner.n,o.people.filter(x=>x.to===o.owner.n).map(x=>x.n))+o.teams.map(t=>g(t.id,t.name,'Lead: '+t.lead,[t.lead,...members(t)])).join('')}
 const open=new Set();
 function scripts(D){const keys=['hook','clarity','flow','payoff','loop','fit'];
  return D.runlog.slice(-6).reverse().map(r=>{const v=keys.map(k=>r.scores?.[k]).filter(x=>x!=null),avg=v.length?(v.reduce((a,b)=>a+b)/v.length).toFixed(1):null,ok=r.result==='written',id=r.id+r.when,b=D.backlog.find(b=>b.id===r.id),n=(r.issues||[]).filter(x=>x.startsWith('editor')).map(x=>x.replace(/^editor:\s*/,'')).filter(x=>x.length>14);
@@ -298,7 +322,9 @@ function shell(){$('#app').innerHTML=`${demo?'<div class="note"><div class="wrap
  <main class="wrap"><div id="err"></div>
  <section><h2>Next 7 days</h2><ol class="week" id="week"></ol></section>
  <section><h2>How the Reels are doing</h2><div class="two"><div id="res"></div><div id="found"></div></div></section>
- <section><h2>The team</h2><p class="lead">Tap a person to find them in the office. The number is the HR score out of 100; no number means it is too early to judge.</p><div class="team" id="team"></div></section>
+ <section><h2>Who reports to whom</h2><p class="lead">Tap a person to find them in the office. The number is the HR score out of 100; no number means it is too early to judge.</p><div id="team"></div></section>
+ <section><h2>How a Reel moves through the office</h2><p class="lead">The Quality team checks what the Content team makes, so nobody approves their own work.</p><ol class="flow" id="flow"></ol></section>
+ <section><h2>Role definitions</h2><p class="lead" style="margin-bottom:22px">What each person does, what they decide without asking, and what HR judges them on.</p><div id="roles"></div></section>
  <section><h2>Skills and hiring</h2><p class="lead">HR compares our real results with the goals twice a week, hires one specialist at a time on trial, and lets them go if the numbers do not improve.</p><div class="two"><div id="skills"></div><div id="hires"></div></div></section>
  <section><h2>Latest scripts</h2><p class="lead" style="margin-bottom:22px">The opening line of each script and how the reviewers scored it out of 10.</p><div id="scripts"></div></section>
  <section><h2>Activity</h2><div id="act"></div></section></main>
@@ -310,12 +336,13 @@ function shell(){$('#app').innerHTML=`${demo?'<div class="note"><div class="wrap
   else if(b.id==='x'){closeCard()}else if(b.id==='more'){allLog=!allLog;render()}
   else if(b.id==='real'){e.preventDefault();demo=false;D=null;history.replaceState(null,'',location.pathname);built=false;tick()}
   else if(b.id==='forget'){e.preventDefault();try{localStorage.removeItem(KEY)}catch(x){}token='';D=null;built=false;render()}};
+ $('#roles').addEventListener('toggle',e=>{const d=e.target.dataset.role;e.target.open?seen.add(d):seen.delete(d)},true);
  $('#scripts').addEventListener('toggle',e=>{const d=e.target.dataset.id;e.target.open?open.add(d):open.delete(d)},true)}
 let built=false,here='',office=null,loading=null,picked=null;
 function chips(){if(!D)return;const st=peopleStates(D);set('go',[['','Whole office'],...Object.values(ROOMS).map(R=>[R.room,R.room,st[R.people[0].n].state])].map(([v,t,s])=>`<button data-room="${esc(v)}" aria-pressed="${v===here}">${s==='work'?'<i></i>':s==='fail'?'<i class="bad"></i>':''}${esc(t)}</button>`).join(''))}
 function closeCard(){picked=null;office?.drop();set('card','')}
 function card(){if(!picked)return;const a=picked,s=a.detail||{};
- set('card',`<div class="card"><button class="x" id="x" aria-label="Close">×</button><div class="id">${face(a.p)}<div><h3>${a.p.n}</h3><div class="soft">${esc(a.p.r)}</div></div></div><dl><dt>Now</dt><dd>${esc(s.state==='work'?s.line||'Working':s.state==='fail'?'Stuck: the last run failed':night()?'At home for the night':a.act||'Between jobs')}</dd><dt>Job</dt><dd>${esc(a.p.d)}</dd><dt>Latest</dt><dd>${esc(s.last||'Nothing yet')}</dd>${(x=>x?`<dt>HR score</dt><dd>${x.score??'None yet'}. ${esc(x.why)}</dd><dt>Must do</dt><dd>${esc(x.needs)}</dd>`:'')(D?.team?.people?.find(x=>x.role===a.p.r))}<dt>Next</dt><dd>${esc(s.next||'')}</dd></dl></div>`)}
+ set('card',`<div class="card"><button class="x" id="x" aria-label="Close">×</button><div class="id">${face(a.p)}<div><h3>${a.p.n}</h3><div class="soft">${esc(a.p.r)}</div></div></div><dl><dt>Now</dt><dd>${esc(s.state==='work'?s.line||'Working':s.state==='fail'?'Stuck: the last run failed':night()?'At home for the night':a.act||'Between jobs')}</dd><dt>Job</dt><dd>${esc(a.p.d)}</dd>${(x=>x?`<dt>Reports to</dt><dd>${esc(x.to)}${a.p.lead?'. Leads the '+esc(D.org.teams.find(t=>t.lead===a.p.n).name)+' team':''}</dd><dt>Decides</dt><dd>${esc(x.decides)}</dd>`:'')(def(a.p))}<dt>Latest</dt><dd>${esc(s.last||'Nothing yet')}</dd>${(x=>x?`<dt>HR score</dt><dd>${x.score??'None yet'}. ${esc(x.why)}</dd>`:'')(D?.team?.people?.find(x=>x.role===a.p.r))}<dt>Next</dt><dd>${esc(s.next||'')}</dd></dl></div>`)}
 function render(){
  if(!token&&!demo){built=false;$('#app').onclick=null;$('#app').innerHTML=setup();bindSetup();return}
  if(!built){built=true;shell();if(office)$('#scene').append(office.el)}
@@ -323,10 +350,10 @@ function render(){
  set('clk',`<b>${ist(Date.now())}</b>${ist(Date.now(),{weekday:'long',day:'numeric',month:'long'})}`);
  set('err',err?`<p class="err" style="padding-top:24px">${esc(err)}</p>`:'');
  if(D&&staff(D)&&office){closeCard();office.destroy();office=loading=null}
- if(!office&&(D||err))loading??=import('./office3d.js?v=4').then(m=>{office=m.create(ROOMS,{night,hour:hourIST,look:LOOK});office.onpick=a=>{picked=a;here=a.room;card();chips()};$('#scene')?.append(office.el);render()}).catch(e=>{console.warn('3D office not available',e);set('scene','<p style="position:absolute;inset:45% 24px auto;text-align:center;font-weight:600">This browser cannot show the 3D office. The team list below has the same information.</p>')});
+ if(!office&&(D||err))loading??=import('./office3d.js?v=5').then(m=>{office=m.create(ROOMS,{night,hour:hourIST,look:LOOK});office.onpick=a=>{picked=a;here=a.room;card();chips()};$('#scene')?.append(office.el);render()}).catch(e=>{console.warn('3D office not available',e);set('scene','<p style="position:absolute;inset:45% 24px auto;text-align:center;font-weight:600">This browser cannot show the 3D office. The team list below has the same information.</p>')});
  if(!D){set('h1',err?'Not connected yet. The reason is just below the office.':'Opening the office…');return}
  const w=week(D),S=peopleStates(D),[a,b]=headline(D,w);
- set('h1',esc(a));set('h2',esc(b));set('week',weekHtml(w));set('res',results(D));set('found',found(D));set('team',team(D,S));set('skills',skills(D));set('hires',hires(D));set('scripts',scripts(D));set('act',activity(D));chips();
+ set('h1',esc(a));set('h2',esc(b));set('week',weekHtml(w));set('res',results(D));set('found',found(D));set('team',team(D,S));set('flow',flow(D));set('roles',roles(D));set('skills',skills(D));set('hires',hires(D));set('scripts',scripts(D));set('act',activity(D));chips();
  if(office){office.update(S);const tot=D.posts.reduce((s,p)=>s+views(p),0),next=nextUp(D)[0];office.board({title:next?'Next to make: '+name(next):'Production',rows:[['Reels posted',D.posts.length],['Ready to post',D.queue.filter(i=>i.status==='approved').length],['Views',fmt(tot)],['Agents',Object.values(ROOMS).reduce((n,R)=>n+R.people.length,0)]]});card()}}
 function setup(){return `<header class="top"><div class="wrap"><div><h1>Query <b>&amp;</b> Why office</h1><div class="now">See what every agent is doing, like a team in an office.</div></div></div></header>
  <div class="wrap"><div class="setup"><h2>Connect this browser (one time)</h2>
